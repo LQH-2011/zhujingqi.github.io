@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-		<title>Jacky 论坛 - Zhujingqi</title>
+		<title data-i18n="page_title">Jacky 论坛 - Zhujingqi</title>
 		<link rel="icon" type="image/png" href="icon.svg">
 		<link rel="apple-touch-icon" sizes="180x180" href="icon.png">
 		<link rel="apple-touch-icon" sizes="120x120" href="icon.png">
@@ -17,6 +17,30 @@
 				--grad: #0a0;
 				--active: #0a0;
 				font-size: 18px;
+			}
+
+			.langSelect {
+				height: 32px;
+				border-radius: 16px;
+				border: 1px solid #ccc;
+				background: var(--card);
+				color: var(--text);
+				font-size: 13px;
+				padding: 0 10px;
+				cursor: pointer;
+				outline: none;
+				box-sizing: border-box;
+			}
+
+			.langSelect:focus {
+				border-color: var(--green);
+			}
+
+			#langRow {
+				display: flex;
+				justify-content: center;
+				gap: 6px;
+				margin-top: 8px;
 			}
 
 			body.dark {
@@ -2331,25 +2355,34 @@
 	</head>
 	<body>
 		<div class="bottom hidden" id="nav">
-			<button id="homeBtn">首页</button>
-			<button id="editorBtn">发布</button>
-			<button id="showUsersBtn">排行</button>
-			<button id="discoverBtn">探索</button>
-			<button id="profileBtn">我的</button>
+			<button id="homeBtn" data-i18n="nav_home">首页</button>
+			<button id="editorBtn" data-i18n="nav_post">发布</button>
+			<button id="showUsersBtn" data-i18n="nav_rank">排行</button>
+			<button id="discoverBtn" data-i18n="nav_explore">探索</button>
+			<button id="profileBtn" data-i18n="nav_profile">我的</button>
 		</div>
 		<div id="welcomePage" class="center">
 			<div class="big">
 				<img src="icon.svg" />
-				Jacky 论坛
+				<span data-i18n="jacky_forum">Jacky 论坛</span>
+			</div>
+			<div id="langRow">
+				<select class="langSelect" id="langSelectWelcome" data-lang-switch>
+					<option value="zh">中文</option>
+					<option value="zh-TW">繁體中文</option>
+					<option value="en">English</option>
+					<option value="es">Español</option>
+					<option value="de">Deutsch</option>
+				</select>
 			</div>
 			<div class="card">
-				<input id="loginUser" placeholder="用户名" autofocus>
-				<input id="loginPass" type="password" placeholder="密码">
-				<button id="loginBtn">登录</button>
-				<button id="guestBtn"
+				<input id="loginUser" data-i18n-placeholder="username" placeholder="用户名" autofocus>
+				<input id="loginPass" type="password" data-i18n-placeholder="password" placeholder="密码">
+				<button id="loginBtn" data-i18n="login">登录</button>
+				<button id="guestBtn" data-i18n="guest_mode"
 					style="background:transparent;color:var(--sub);font-size:14px;height:auto;padding:6px 0;margin-top:2px;">访客模式</button>
 				<div style="text-align:center;margin-top:2px">
-					<span style="color:var(--green);cursor:pointer" id="goRegister">没有账号？点击注册</span>
+					<span style="color:var(--green);cursor:pointer" id="goRegister" data-i18n="no_account">没有账号？点击注册</span>
 				</div>
 				<span style="text-align:center; color:#aaa; font-size: 12px;">
 					<br>
@@ -2363,18 +2396,18 @@
 			</div>
 		</div>
 		<div id="registerPage" class="center hidden">
-			<div class="big">注册 Jacky 账号</div>
+			<div class="big" data-i18n="register_title">注册 Jacky 账号</div>
 			<div class="card">
-				<input id="regUser" placeholder="用户名">
-				<input id="regPass" type="password" placeholder="密码">
-				<input id="regPass2" type="password" placeholder="再次输入密码">
-				<button id="registerBtn">注册</button>
+				<input id="regUser" data-i18n-placeholder="username" placeholder="用户名">
+				<input id="regPass" type="password" data-i18n-placeholder="password" placeholder="密码">
+				<input id="regPass2" type="password" data-i18n-placeholder="reg_password_again" placeholder="再次输入密码">
+				<button id="registerBtn" data-i18n="register">注册</button>
 				<h6 style="text-align:center;">
-					注册即代表您同意 <a id="termsBtn" style="cursor:pointer;">用户协议</a><br>
-					请牢记用户名和密码。如无法注册，请联系管理员。
+					<span data-i18n="agree_terms">注册即代表您同意</span> <a id="termsBtn" style="cursor:pointer;" data-i18n="terms">用户协议</a><br>
+					<span data-i18n="remember_account">请牢记用户名和密码。如无法注册，请联系管理员。</span>
 				</h6>
 				<div style="text-align:center;margin-top:10px">
-					<span style="color:var(--green);cursor:pointer" id="backLogin">已有帐号？返回登录</span>
+					<span style="color:var(--green);cursor:pointer" id="backLogin" data-i18n="back_to_login">已有帐号？返回登录</span>
 				</div>
 			</div>
 		</div>
@@ -2382,18 +2415,25 @@
 			<div id="logoRow">
 				<div id="logo">
 					<img src="icon.svg" />
-					Jacky 论坛
+					<span data-i18n="jacky_forum">Jacky 论坛</span>
 				</div>
-				<button id="onlineMini" type="button">在线 0</button>
+				<button id="onlineMini" type="button" data-i18n="online_0">在线 0</button>
 				<button id="notifBtn" type="button">
-					通知 <span id="notifBadge" hidden>0</span>
+					<span data-i18n="notifications">通知</span> <span id="notifBadge" hidden>0</span>
 				</button>
+				<select class="langSelect" id="langSelectMain" data-lang-switch>
+					<option value="zh">中文</option>
+					<option value="zh-TW">繁體中文</option>
+					<option value="en">English</option>
+					<option value="es">Español</option>
+					<option value="de">Deutsch</option>
+				</select>
 			</div>
 			<div id="postFilterBar" class="postFilterBar">
 				<div class="searchRow">
-					<input id="postSearch" class="postSearch" placeholder="搜索帖子内容或标签，或输入 @用户名">
-					<button id="searchBtn">搜索</button>
-					<button id="layoutBtn" type="button">信息流</button>
+					<input id="postSearch" class="postSearch" data-i18n-placeholder="search_placeholder" placeholder="搜索帖子内容或标签，或输入 @用户名">
+					<button id="searchBtn" data-i18n="search">搜索</button>
+					<button id="layoutBtn" type="button" data-i18n="layout_list">信息流</button>
 				</div>
 				<div id="postTagBar" class="postTagBar"></div>
 			</div>
@@ -2402,45 +2442,43 @@
 					style="position:absolute; right:8px; top:8px; font-size:16px; width:24px; height:24px; line-height:20px;">
 					<b>&lt;</b>
 				</button>
-				<h3>公告</h3>
-				<div class="noticeItem">🎉欢迎来到 <b>Jacky 论坛</b> :)</div>
+				<h3 data-i18n="announcement">公告</h3>
+				<div class="noticeItem" data-i18n="notice_welcome">🎉欢迎来到 <b>Jacky 论坛</b> :)</div>
 				<br>
 				<div class="noticeItem">
 					<details>
-						<summary><b>近期更新</b></summary>
-						· 访客模式<br>
-						· 优化排行<br>
-						· 金币抽奖<br>
+						<summary><b data-i18n="recent_updates">近期更新</b></summary>
+						<span data-i18n="notice_updates">· 访客模式<br>· 优化排行<br>· 金币抽奖<br></span>
 					</details>
 				</div>
 				<br>
 				<div class="noticeItem" id="statsBox">
-					<strong>全站统计</strong><br>
-					用户数：<span id="totalUsers">加载中...</span><br>
-					帖子数：<span id="totalPosts">加载中...</span>
+					<span data-i18n="site_stats"><strong>全站统计</strong></span><br>
+					<span data-i18n="users_count">用户数：</span><span id="totalUsers">加载中...</span><br>
+					<span data-i18n="posts_count">帖子数：</span><span id="totalPosts">加载中...</span>
 				</div>
 				<br>
 				<div class="noticeItem" style="font-size: 14px;">
-					分享 Jacky 论坛，<br>让好友加入！<br>
-					<a onclick="navigator.clipboard.writeText(location.href).then(()=>this.innerText='已复制')"
-						style="cursor:pointer;">
+					<span data-i18n="share_forum">分享 Jacky 论坛，<br>让好友加入！<br></span>
+					<a id="copyForumLink" onclick="navigator.clipboard.writeText(location.href).then(()=>{const e=document.getElementById('copyForumLink');if(e)e.innerText='已复制'})"
+						style="cursor:pointer;" data-i18n="copy_link">
 						点击复制链接
 					</a>
 				</div>
 			</div>
 			<div id="fortuneBox">
-				今日运势
-				<button id="fortuneBtn">获取运势</button>
+				<span data-i18n="today_fortune">今日运势</span>
+				<button id="fortuneBtn" data-i18n="get_fortune">获取运势</button>
 				<div id="fortuneResult" style="display:none;">
 					<div id="fortuneLevel"></div>
 					<div class="fortuneList">
-						<b>宜：</b><span id="fortuneGood"></span>
+						<b data-i18n="fortune_good">宜：</b><span id="fortuneGood"></span>
 					</div>
 					<div class="fortuneList">
-						<b>忌：</b><span id="fortuneBad"></span>
+						<b data-i18n="fortune_bad">忌：</b><span id="fortuneBad"></span>
 					</div>
 				</div>
-				<button id="randomPostBtn" style="margin-top:8px;width:100%;font-size:14px;">随机帖子</button>
+				<button id="randomPostBtn" style="margin-top:8px;width:100%;font-size:14px;" data-i18n="random_post">随机帖子</button>
 			</div>
 			<div id="mobileSideBtn">☰</div>
 			<div id="posts"></div>
@@ -2450,35 +2488,35 @@
 			<div id="logoRow">
 				<div id="logo">
 					<img src="icon.svg">
-					发布
+					<span data-i18n="editor_title">发布</span>
 				</div>
 			</div>
 			<div class="card" style="width:95%;max-width:600px;">
-				<textarea id="text" data-mention-input="1" placeholder="发布新鲜事（最多5000字符）" style="width:100%;"
+				<textarea id="text" data-mention-input="1" data-i18n-placeholder="post_placeholder" placeholder="发布新鲜事（最多5000字符）" style="width:100%;"
 					maxlength="5000"></textarea>
 				<div style="display:flex;gap:6px;margin-top:8px;">
-					<button id="insertImgBtn" type="button">插图</button>
-					<button id="insertMusicBtn" type="button">插入音乐</button>
+					<button id="insertImgBtn" type="button" data-i18n="insert_image">插图</button>
+					<button id="insertMusicBtn" type="button" data-i18n="insert_music">插入音乐</button>
 				</div>
 				<div class="tagBarContainer"
 					style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;margin-top:8px;">
 					<div class="tagBar" id="tagBar" style="display:flex;gap:6px;flex-shrink:1;overflow-x:auto;"></div>
-					<input id="customTag" placeholder="自定义标签（你也可以不选择任何标签）"
+					<input id="customTag" data-i18n-placeholder="custom_tag" placeholder="自定义标签（你也可以不选择任何标签）"
 						style="height:36px;font-size:14px;flex-shrink:0;width:300px;" maxlength="10">
 				</div>
 				<div class="sensitiveWrap">
 					<div class="sensitiveRow">
 						<input type="checkbox" id="isSensitive" style="width:18px;height:18px;margin:0;">
-						<label for="isSensitive" style="cursor:pointer;font-size:14px;color:var(--sub);">
+						<label for="isSensitive" style="cursor:pointer;font-size:14px;color:var(--sub);" data-i18n="sensitive_label">
 							此帖子可能包含不适宜的内容
 						</label>
 					</div>
-					<input id="warnText" class="warnText" placeholder="自定义遮罩显示文字（可不填）" maxlength="40">
+					<input id="warnText" class="warnText" data-i18n-placeholder="warn_placeholder" placeholder="自定义遮罩显示文字（可不填）" maxlength="40">
 				</div>
 				<div class="postBgRow">
-					<button id="bgBuyBtn" type="button">背景</button>
+					<button id="bgBuyBtn" type="button" data-i18n="bg_btn">背景</button>
 				</div>
-				<button id="sendBtn">发布</button>
+				<button id="sendBtn" data-i18n="send">发布</button>
 			</div>
 		</div>
 		<div id="userListPage" class="hidden" style="display:flex;flex-direction:column;height:100vh;">
@@ -2486,14 +2524,14 @@
 				<div id="logoRow">
 					<div id="logo">
 						<img src="icon.svg">
-						排行榜
+						<span data-i18n="rank_title">排行榜</span>
 					</div>
 				</div>
-				<input id="rankSearch" class="rankSearch" placeholder="搜索用户名..." autocomplete="off">
+				<input id="rankSearch" class="rankSearch" data-i18n-placeholder="search_user_dots" placeholder="搜索用户名..." autocomplete="off">
 				<div
 					style="display:flex;font-weight:bold;padding:8px 0;border-bottom:1px solid #ccc;width:100%;max-width:500px;">
-					<div style="flex:1;">用户名</div>
-					<div style="width:150px;text-align:right;">金币数</div>
+					<div style="flex:1;" data-i18n="username_col">用户名</div>
+					<div style="width:150px;text-align:right;" data-i18n="coins_col">金币数</div>
 				</div>
 				<div id="userItems"></div>
 			</div>
@@ -2506,7 +2544,7 @@
 					<img id="profileAvatar" class="avatar big" src="head.svg">
 				</div>
 				<h2 id="pname"></h2>
-				<button id="logoutBtn" style="margin-left:20px;">登出</button>
+				<button id="logoutBtn" style="margin-left:20px;" data-i18n="logout">登出</button>
 			</div>
 			<div id="moreInfo" class="time"></div>
 			<div id="levelProgress" style="width:80%;max-width:600px;margin:12px auto;padding:0 10px;"></div>
@@ -2518,39 +2556,39 @@
 			<div id="logoRow">
 				<div id="logo">
 					<img src="icon.svg">
-					探索
+					<span data-i18n="explore_title">探索</span>
 				</div>
 			</div>
 			<div class="discoverGrid">
 				<a class="discoverCard" href="/index.html">
 					<div class="discoverIcon"><img src="https://zhujingqi.com/img/zjq.svg" /></div>
 					<h3>Zhujingqi</h3>
-					<p>网站首页</p>
+					<p data-i18n="discover_homepage">网站首页</p>
 				</a>
 				<a class="discoverCard" href="/hub/">
 					<div class="discoverIcon"><img src="https://zhujingqi.com/img/zjq.svg" /></div>
-					<h3>社区</h3>
-					<p>Zhujingqi 社区</p>
+					<h3 data-i18n="discover_community">社区</h3>
+					<p data-i18n="discover_community_desc">Zhujingqi 社区</p>
 				</a>
 				<a class="discoverCard" href="/game/">
 					<div class="discoverIcon"><img src="https://zhujingqi.com/img/zjq.svg" /></div>
-					<h3>游戏中心</h3>
+					<h3 data-i18n="discover_games">游戏中心</h3>
 					<p>Zhujingqi Game</p>
 				</a>
 				<a class="discoverCard" href="/tool/">
 					<div class="discoverIcon"><img src="https://zhujingqi.com/img/zjq.svg" /></div>
-					<h3>工具大全</h3>
+					<h3 data-i18n="discover_tools">工具大全</h3>
 					<p>Zhujingqi Tool</p>
 				</a>
 				<a class="discoverCard" href="/chat/">
 					<div class="discoverIcon"><img src="https://zhujingqi.com/chat/icon.svg" /></div>
 					<h3>Jacky Chat</h3>
-					<p>在线聊天网页App</p>
+					<p data-i18n="discover_chat">在线聊天网页App</p>
 				</a>
 				<a class="discoverCard" href="#">
 					<div class="discoverIcon">?</div>
 					<h3>Jackypedia</h3>
-					<p>杰基百科（即将推出）</p>
+					<p data-i18n="discover_wiki">杰基百科（即将推出）</p>
 				</a>
 			</div>
 		</div>
@@ -2564,7 +2602,7 @@
 		<div id="modal" class="modal hidden">
 			<div class="modalBox">
 				<div id="modalText"></div>
-				<div style="margin-top:20px"><button id="closeModal">关闭</button></div>
+				<div style="margin-top:20px"><button id="closeModal" data-i18n="close">关闭</button></div>
 			</div>
 		</div>
 		<div id="coinMsg">
@@ -2580,6 +2618,1140 @@
 				const SUPABASE_KEY = "sb_publishable_uM0aEPvk4q_hRI5VzXN3Yg_IQsCdOCY";
 				const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 				const $ = id => document.getElementById(id);
+
+				const TRANSLATIONS = {
+					zh: {
+						jacky_forum: "Jacky 论坛",
+						page_title: "Jacky 论坛 - Zhujingqi",
+						online_0: "在线 0",
+						notifications: "通知",
+						nav_home: "首页",
+						nav_post: "发布",
+						nav_rank: "排行",
+						nav_explore: "探索",
+						nav_profile: "我的",
+						username: "用户名",
+						password: "密码",
+						login: "登录",
+						guest_mode: "访客模式",
+						no_account: "没有账号？点击注册",
+						register_title: "注册 Jacky 账号",
+						reg_password_again: "再次输入密码",
+						register: "注册",
+						agree_terms: "注册即代表您同意",
+						terms: "用户协议",
+						remember_account: "请牢记用户名和密码。如无法注册，请联系管理员。",
+						back_to_login: "已有帐号？返回登录",
+						post_placeholder: "发布新鲜事（最多5000字符）",
+						send: "发布",
+						insert_image: "插图",
+						insert_music: "插入音乐",
+						custom_tag: "自定义标签（你也可以不选择任何标签）",
+						sensitive_label: "此帖子可能包含不适宜的内容",
+						warn_placeholder: "自定义遮罩显示文字（可不填）",
+						bg_btn: "背景",
+						search_placeholder: "搜索帖子内容或标签，或输入 @用户名",
+						search: "搜索",
+						layout_list: "信息流",
+						layout_normal: "常规",
+						announcement: "公告",
+						recent_updates: "近期更新",
+						stats: "全站统计",
+						users_count: "用户数：",
+						posts_count: "帖子数：",
+						comments_count: "评论数：",
+						share_forum: "分享 Jacky 论坛，<br>让好友加入！<br>",
+						copy_link: "点击复制链接",
+						copied: "已复制",
+						today_fortune: "今日运势",
+						get_fortune: "获取运势",
+						random_post: "随机帖子",
+						loading: "Loading...",
+						no_posts: "暂无帖子",
+						no_users: "暂无",
+						no_notifications: "暂无通知",
+						notif_comment: "评论了你的帖子",
+						notif_mention: "@ 了你",
+						notif_gift: "送了你一个礼物！",
+						notif_new: "有新通知",
+						close: "关闭",
+						delete: "删除",
+						confirm_delete: "确认删除这条帖子吗？",
+						irreversible: "此操作不可撤销",
+						confirm_delete_btn: "确认删除",
+						edit: "编辑",
+						save: "保存",
+						cancel: "取消",
+						coins_insufficient: "金币不足",
+						shop: "商店",
+						about: "关于",
+						sponsor: "赞助",
+						download: "获取应用版",
+						badges: "徽章",
+						lottery: "抽奖",
+						lottery_title: "金币抽奖",
+						lottery_desc: "10金币抽一次，99金币十连抽",
+						lottery_spin1: "抽一次 (10金币)",
+						lottery_spin10: "十连抽 (99金币)",
+						lottery_win_title: "十连抽结果",
+						lv_rules_title: "等级规则",
+						lv_rules: ["等级分为 LV0 - LV11 共 12 个等级", "不同等级会有不同颜色区分", "金币到达某数量后，自动升级", "获取金币并提升等级吧！"],
+						coin_rules_title: "金币规则",
+						coin_rules: ["发布 +5 金币", "评论 +3 金币", "点赞 +1 金币", "踩 + (-1) 金币", "删除帖子、内容或取消点赞，减少对应数量金币", "金币用途：提升等级；购买彩色帖子背景；商店中购买徽章、礼物；金币抽奖"],
+						my_posts: "查看我的帖子",
+						their_posts: "查看TA的帖子",
+						edit_avatar: "修改头像",
+						edit_bio: "编辑个人简介",
+						save_bio: "保存",
+						bio_placeholder: "暂无简介",
+						level_progress: "距离 {next} 还差 {diff} 金币",
+						max_level: "已满级！",
+						fortune_good: "宜：",
+						fortune_bad: "忌：",
+						login_first: "请先登录后再使用此功能",
+						go_login: "去登录",
+						register_success: "注册成功！",
+						login_welcome: "欢迎 <b>{name}</b> 来到 <b>Jacky</b> 论坛！",
+						coin_plus: "金币 +{n}！",
+						coin_minus: "金币 -{n}！",
+						coin_msg_applied: "已应用背景，金币 -15",
+						post_deleted: "帖子不存在或已删除",
+						likers: "点赞者",
+						dislikers: "踩帖者",
+						who_liked: "谁赞了",
+						who_disliked: "谁踩了",
+						post_fail: "发帖失败：",
+						comment_fail: "评论失败：",
+						load_fail: "加载失败：",
+						delete_fail: "删除失败：",
+						save_fail: "保存失败：",
+						register_fail: "注册失败：",
+						error_occurred: "出错了：",
+						user_not_found: "用户不存在",
+						wrong_password: "密码错误",
+						prompt_credentials: "请输入账号密码",
+						prompt_username_password: "请输入用户名和密码",
+						password_mismatch: "两次密码不一致",
+						username_invalid: "用户名只允许字母、数字、- 和 _",
+						username_taken: "请勿有冒充管理员的想法",
+						notif_all_read: "全部已读",
+						notif_delete_all: "删除全部",
+						current_coins: "当前金币：",
+						coins_colon: "金币：",
+						register_time: "注册时间：",
+						share: "分享",
+						link_copied: "已复制链接",
+						view_more: "查看更多 →",
+						show_content: "显示内容",
+						expand: "展开",
+						collapse: "收起",
+						load_image: "点击加载图片",
+						comment_placeholder: "评论...",
+						click_to_insert: "点一下插入",
+						guest_login_redirect: "去登录",
+						coin_ban_msg: "你已被禁止获得金币！",
+						lottery_result_single: "{label} 金币",
+						lottery_result_badge: "获得称号：{label}！",
+						fortune_daji: "大吉",
+						fortune_ji: "吉",
+						fortune_zhongping: "中平",
+						fortune_xiong: "凶",
+						fortune_daxiong: "大凶",
+						default_tags: ["学习", "日常", "搞笑", "提问"],
+						filter_tags: ["全部", "公告", "学习", "日常", "搞笑", "提问", "其它"],
+						lose5: "吞5",
+						lose2: "吞2",
+						win5: "返5",
+						win8: "返8",
+						win12: "返12",
+						win20: "返20",
+						win50: "返50",
+						green_v: "绿V",
+						purple_star: "紫星",
+						blue_diamond: "蓝钻",
+						lv_names: ["LV0", "LV1", "LV2", "LV3", "LV4", "LV5", "LV6", "LV7", "LV8", "LV9", "LV10", "LV11", "MAX"],
+						green_v_shop: "绿色V标",
+						purple_star_shop: "紫星徽章",
+						blue_diamond_shop: "蓝钻徽章",
+						equip: "装备",
+						equipped: "已装备",
+						coins_short: "金币",
+						gold_coin: "金币",
+						editor_title: "发布",
+						explore_title: "探索",
+						rank_title: "排行榜",
+						reg_terms: "<h3>Jacky 论坛 用户协议</h3><p>注册或使用 Jacky 论坛，即表示您同意以下条款：</p><ul><li>禁止发布违法内容。</li><li>所有内容和设计归 Jacky 论坛 所有。</li><li>请妥善保管账号和密码，因账号泄露造成的损失由用户自行承担。</li><li>本论坛对内容及服务拥有最终解释权，并可随时修改协议或规则。</li><li>本论坛不保证内容绝对正确或服务持续可用。</li><li>使用本论坛即表示您接受本协议及其未来更新。</li></ul><p>如有疑问，请联系 <a href='mailto:jacky@zhujingqi.com'>jacky@zhujingqi.com</a></p>",
+						about_text: "<h2>关于</h2><div style='text-align:left;'><b>Jacky 论坛</b>是一款网页论坛，前端使用 HTML、CSS 与 JavaScript 编写，数据库使用SQL。<br><br><b>【原理】</b>用户、帖子、评论、点赞数据存储在数据库，通过 API 读取和更新内容。<br><b>【功能】</b>用户登录注册系统、发帖和评论、点赞和删除、用户列表、个人主页、主题切换。<br><b>【提醒】</b>请勿发布违法内容，请勿滥用。<br><br>如遇BUG，欢迎汇报至 <a href='mailto:jacky@zhujingqi.com'>jacky@zhujingqi.com</a> 或 <a href='https://zhujingqi.com/me/contact.html'>联系</a><br></div><h6><a href='#'>Jacky 论坛</a> · <a href='https://zhujingqi.com'>Zhujingqi</a></h6><h6>© Jacky Forum. All rights reserved.</h6>",
+						sponsor_text: "<h2>赞助</h2><a href='https://zhujingqi.com/money.html'>点击此处赞助 Jacky</a>",
+						download_text: "<h3>获取应用版 Jacky 论坛</h3><h4>Windows系统</h4><details><summary>如何安装？</summary><p>1. <a href='https://github.com/zhujingqi/download/releases/download/1.0.0/Jacky.Forum.Setup.1.0.0.exe'>点击<b>下载EXE安装程序</b></a><br>2. 双击安装程序，安装<b>桌面版 Jacky 论坛</b><br>3. 更加便捷地使用 <b>Jacky 论坛</b> 吧！<h6>注：国内下载可能<del>较慢</del>非常慢！</h6></p></details><h4>iOS系统</h4><details><summary>如何安装？</summary>使用Safari浏览器访问 <b>Jacky 论坛</b><br><img src='1.jpg' style='width:100px;margin-top:10px;' class='zoomable' /><img src='2.jpg' style='width:100px;margin-top:10px;' class='zoomable' /><img src='3.jpg' style='width:100px;margin-top:10px;' class='zoomable' /></details>",
+						music_hint: "提示：支持网易云音乐和 QQ 音乐歌曲链接",
+						image_hint: "提示：支持 http/https 图片链接",
+						insert_image_title: "插入图片",
+						image_url_placeholder: "图片链接（http/https）",
+						music_url_placeholder: "网易云/QQ音乐链接",
+						insert: "插入",
+						please_input_image_url: "请输入图片链接",
+						image_url_invalid: "图片链接必须以 http:// 或 https:// 开头",
+						please_input_music_url: "请输入音乐链接",
+						song_id_not_found: "没找到歌曲 id",
+						please_netease_qq: "请填写网易云音乐或 QQ 音乐链接",
+						bg_title: "背景",
+						bg_hint: "花 15 金币，给这条帖子加一个彩色背景",
+						confirm: "确定",
+						used: "已使用",
+						search_user_dots: "搜索用户名...",
+						username_col: "用户名",
+						coins_col: "金币数",
+						logout: "登出",
+						welcome_new_users: "欢迎新用户",
+						no_online_users: "当前没有在线用户",
+						current_online: "当前在线 ",
+						person: "人",
+						notice_welcome: "🎉欢迎来到 <b>Jacky 论坛</b> :)",
+						notice_updates: "· 访客模式<br>· 优化排行<br>· 金币抽奖<br>",
+						site_stats: "<strong>全站统计</strong>",
+						discover_homepage: "网站首页",
+						discover_community: "社区",
+						discover_community_desc: "Zhujingqi 社区",
+						discover_games: "游戏中心",
+						discover_tools: "工具大全",
+						discover_chat: "在线聊天网页App",
+						discover_wiki: "杰基百科（即将推出）",
+						online_count: "在线 {n}",
+						unknown: "未知",
+						someone: "有人",
+						gift: "礼物",
+						gift_received: "你收到了一个{name}已存入金币！",
+						gift_received_desc: "{price} 金币 · 对方收到 {gift} 金币",
+						theme_system: "跟随系统",
+						theme_light: "浅色",
+						theme_dark: "深色",
+						jump_to: "跳转",
+					},
+					"zh-TW": {
+						jacky_forum: "Jacky 論壇",
+						page_title: "Jacky 論壇 - Zhujingqi",
+						online_0: "在線 0",
+						notifications: "通知",
+						nav_home: "首頁",
+						nav_post: "發布",
+						nav_rank: "排行",
+						nav_explore: "探索",
+						nav_profile: "我的",
+						username: "用戶名",
+						password: "密碼",
+						login: "登錄",
+						guest_mode: "訪客模式",
+						no_account: "沒有帳號？點擊註冊",
+						register_title: "註冊 Jacky 帳號",
+						reg_password_again: "再次輸入密碼",
+						register: "註冊",
+						agree_terms: "註冊即代表您同意",
+						terms: "用戶協議",
+						remember_account: "請牢記用戶名和密碼。如無法註冊，請聯繫管理員。",
+						back_to_login: "已有帳號？返回登錄",
+						post_placeholder: "發布新鮮事（最多5000字符）",
+						send: "發布",
+						insert_image: "插圖",
+						insert_music: "插入音樂",
+						custom_tag: "自定義標籤（你也可以不選擇任何標籤）",
+						sensitive_label: "此帖子可能包含不適宜的內容",
+						warn_placeholder: "自定義遮罩顯示文字（可不填）",
+						bg_btn: "背景",
+						search_placeholder: "搜索帖子內容或標籤，或輸入 @用戶名",
+						search: "搜索",
+						layout_list: "信息流",
+						layout_normal: "常規",
+						announcement: "公告",
+						recent_updates: "近期更新",
+						stats: "全站統計",
+						users_count: "用戶數：",
+						posts_count: "帖子數：",
+						comments_count: "評論數：",
+						share_forum: "分享 Jacky 論壇，<br>讓好友加入！<br>",
+						copy_link: "點擊複製鏈接",
+						copied: "已複製",
+						today_fortune: "今日運勢",
+						get_fortune: "獲取運勢",
+						random_post: "隨機帖子",
+						loading: "Loading...",
+						no_posts: "暫無帖子",
+						no_users: "暫無",
+						no_notifications: "暫無通知",
+						notif_comment: "評論了你的帖子",
+						notif_mention: "@ 了你",
+						notif_gift: "送了你一個禮物！",
+						notif_new: "有新通知",
+						close: "關閉",
+						delete: "刪除",
+						confirm_delete: "確認刪除",
+						irreversible: "此操作不可撤銷",
+						confirm_delete_btn: "確認刪除",
+						edit: "編輯",
+						save: "保存",
+						cancel: "取消",
+						coins_insufficient: "金幣不足",
+						shop: "商店",
+						about: "關於",
+						sponsor: "贊助",
+						download: "獲取應用版",
+						badges: "徽章",
+						lottery: "抽獎",
+						lottery_title: "金幣抽獎",
+						lottery_desc: "10金幣抽一次，99金幣十連抽",
+						lottery_spin1: "抽一次 (10金幣)",
+						lottery_spin10: "十連抽 (99金幣)",
+						lottery_win_title: "十連抽結果",
+						lv_rules_title: "等級規則",
+						lv_rules: ["等級分為 LV0 - LV11 共 12 個等級", "不同等級會有不同顏色區分", "金幣到達某數量後，自動升級", "獲取金幣並提升等級吧！"],
+						coin_rules_title: "金幣規則",
+						coin_rules: ["發布 +5 金幣", "評論 +3 金幣", "點讚 +1 金幣", "踩 + (-1) 金幣", "刪除帖子、內容或取消點讚，減少對應數量金幣", "金幣用途：提升等級；購買彩色帖子背景；商店中購買徽章、禮物；金幣抽獎"],
+						my_posts: "查看我的帖子",
+						their_posts: "查看TA的帖子",
+						edit_avatar: "修改頭像",
+						edit_bio: "編輯個人簡介",
+						save_bio: "保存",
+						bio_placeholder: "暫無簡介",
+						level_progress: "距離 {next} 還差 {diff} 金幣",
+						max_level: "已滿級！",
+						fortune_good: "宜：",
+						fortune_bad: "忌：",
+						login_first: "請先登錄後再使用此功能",
+						go_login: "去登錄",
+						register_success: "註冊成功！",
+						login_welcome: "歡迎 <b>{name}</b> 來到 <b>Jacky</b> 論壇！",
+						coin_plus: "金幣 +{n}！",
+						coin_minus: "金幣 -{n}！",
+						coin_msg_applied: "已應用背景，金幣 -15",
+						post_deleted: "帖子不存在或已刪除",
+						likers: "點讚者",
+						dislikers: "踩帖者",
+						who_liked: "誰讚了",
+						who_disliked: "誰踩了",
+						post_fail: "發帖失敗：",
+						comment_fail: "評論失敗：",
+						load_fail: "加載失敗：",
+						delete_fail: "刪除失敗：",
+						save_fail: "保存失敗：",
+						register_fail: "註冊失敗：",
+						error_occurred: "出錯了：",
+						user_not_found: "用戶不存在",
+						wrong_password: "密碼錯誤",
+						prompt_credentials: "請輸入賬號密碼",
+						prompt_username_password: "請輸入用戶名和密碼",
+						password_mismatch: "兩次密碼不一致",
+						username_invalid: "用戶名只允許字母、數字、- 和 _",
+						username_taken: "請勿有冒充管理員的想法",
+						notif_all_read: "全部已讀",
+						notif_delete_all: "刪除全部",
+						current_coins: "當前金幣：",
+						coins_colon: "金幣：",
+						register_time: "註冊時間：",
+						// fortune levels
+						fortune_daji: "大吉",
+						fortune_ji: "吉",
+						fortune_zhongping: "中平",
+						fortune_xiong: "凶",
+						fortune_daxiong: "大凶",
+						default_tags: ["學習", "日常", "搞笑", "提問"],
+						filter_tags: ["全部", "公告", "學習", "日常", "搞笑", "提問", "其它"],
+						share: "分享",
+						link_copied: "已複製鏈接",
+						view_more: "查看更多 →",
+						show_content: "顯示內容",
+						expand: "展開",
+						collapse: "收起",
+						load_image: "點擊加載圖片",
+						comment_placeholder: "評論...",
+						click_to_insert: "點一下插入",
+						guest_login_redirect: "去登錄",
+						coin_ban_msg: "你已被禁止獲得金幣！",
+						lottery_result_single: "{label} 金幣",
+						lottery_result_badge: "獲得稱號：{label}！",
+						lose5: "吞5",
+						lose2: "吞2",
+						win5: "返5",
+						win8: "返8",
+						win12: "返12",
+						win20: "返20",
+						win50: "返50",
+						green_v: "綠V",
+						purple_star: "紫星",
+						blue_diamond: "藍鑽",
+						// level names
+						lv_names: ["LV0", "LV1", "LV2", "LV3", "LV4", "LV5", "LV6", "LV7", "LV8", "LV9", "LV10", "LV11", "MAX"],
+						// shop
+						green_v_shop: "綠色V標",
+						purple_star_shop: "紫星徽章",
+						blue_diamond_shop: "藍鑽徽章",
+						equip: "裝備",
+						equipped: "已裝備",
+						coins_short: "金幣",
+						gold_coin: "金幣",
+						// profile
+						search_user: "搜索用戶名...",
+						// editor page
+						editor_title: "發布",
+						explore_title: "探索",
+						rank_title: "排行榜",
+						// register
+						reg_terms: "<h3>Jacky 論壇 用戶協議</h3><p>註冊或使用 Jacky 論壇，即表示您同意以下條款：</p><ul><li>禁止發布違法內容。</li><li>所有內容和設計歸 Jacky 論壇 所有。</li><li>請妥善保管帳號和密碼，因帳號洩露造成的損失由用戶自行承擔。</li><li>本論壇對內容及服務擁有最終解釋權，並可隨時修改協議或規則。</li><li>本論壇不保證內容絕對正確或服務持續可用。</li><li>使用本論壇即表示您接受本協議及其未來更新。</li></ul><p>如有疑問，請聯繫 <a href='mailto:jacky@zhujingqi.com'>jacky@zhujingqi.com</a></p>",
+						about_text: "<h2>關於</h2><div style='text-align:left;'><b>Jacky 論壇</b>是一款網頁論壇，前端使用 HTML、CSS 與 JavaScript 編寫，資料庫使用SQL。<br><br><b>【原理】</b>用戶、帖子、評論、點讚數據存儲在資料庫，通過 API 讀取和更新內容。<br><b>【功能】</b>用戶登錄註冊系統、發帖和評論、點讚和刪除、用戶列表、個人主頁、主題切換。<br><b>【提醒】</b>請勿發布違法內容，請勿濫用。<br><br>如遇BUG，歡迎匯報至 <a href='mailto:jacky@zhujingqi.com'>jacky@zhujingqi.com</a> 或 <a href='https://zhujingqi.com/me/contact.html'>聯繫</a><br></div><h6><a href='#'>Jacky 論壇</a> · <a href='https://zhujingqi.com'>Zhujingqi</a></h6><h6>© Jacky Forum. All rights reserved.</h6>",
+						sponsor_text: "<h2>贊助</h2><a href='https://zhujingqi.com/money.html'>點擊此處贊助 Jacky</a>",
+						download_text: "<h3>獲取應用版 Jacky 論壇</h3><h4>Windows系統</h4><details><summary>如何安裝？</summary><p>1. <a href='https://github.com/zhujingqi/download/releases/download/1.0.0/Jacky.Forum.Setup.1.0.0.exe'>點擊<b>下載EXE安裝程序</b></a><br>2. 雙擊安裝程序，安裝<b>桌面版 Jacky 論壇</b><br>3. 更加便捷地使用 <b>Jacky 論壇</b> 吧！<h6>註：國內下載可能<del>較慢</del>非常慢！</h6></p></details><h4>iOS系統</h4><details><summary>如何安裝？</summary>使用Safari瀏覽器訪問 <b>Jacky 論壇</b><br><img src='1.jpg' style='width:100px;margin-top:10px;' class='zoomable' /><img src='2.jpg' style='width:100px;margin-top:10px;' class='zoomable' /><img src='3.jpg' style='width:100px;margin-top:10px;' class='zoomable' /></details>",
+						music_hint: "提示：支持網易雲音樂和 QQ 音樂歌曲鏈接",
+						image_hint: "提示：支持 http/https 圖片鏈接",
+						insert_image_title: "插入圖片",
+						image_url_placeholder: "圖片鏈接（http/https）",
+						music_url_placeholder: "網易雲/QQ音樂鏈接",
+						insert: "插入",
+						please_input_image_url: "請輸入圖片鏈接",
+						image_url_invalid: "圖片鏈接必須以 http:// 或 https:// 開頭",
+						please_input_music_url: "請輸入音樂鏈接",
+						song_id_not_found: "沒找到歌曲 id",
+						please_netease_qq: "請填寫網易雲音樂或 QQ 音樂鏈接",
+						insert_image: "插入圖片",
+						insert_music: "插入音樂",
+						bg_title: "背景",
+						bg_hint: "花 15 金幣，給這條帖子加一個彩色背景",
+						confirm: "確定",
+						used: "已使用",
+						search_user_dots: "搜索用戶名...",
+						username_col: "用戶名",
+						coins_col: "金幣數",
+						logout: "登出",
+						welcome_new_users: "歡迎新用戶",
+						no_online_users: "當前沒有在線用戶",
+						current_online: "當前在線 ",
+						person: "人",
+						// notice
+						notice_welcome: "🎉歡迎來到 <b>Jacky 論壇</b> :)",
+						notice_updates: "· 訪客模式<br>· 優化排行<br>· 金幣抽獎<br>",
+						site_stats: "<strong>全站統計</strong>",
+						discover_homepage: "網站首頁",
+						discover_community: "社區",
+						discover_community_desc: "Zhujingqi 社區",
+						discover_games: "遊戲中心",
+						discover_tools: "工具大全",
+						discover_chat: "線上聊天網頁App",
+						discover_wiki: "傑基百科（即將推出）",
+						online_count: "在線 {n}",
+						unknown: "未知",
+						someone: "有人",
+						gift: "禮物",
+						gift_received: "你收到了一個{name}已存入金幣！",
+						gift_received_desc: "{price} 金幣 · 對方收到 {gift} 金幣",
+						theme_system: "跟隨系統",
+						theme_light: "淺色",
+						theme_dark: "深色",
+						jump_to: "跳轉",
+					},
+					en: {
+						jacky_forum: "Jacky Forum",
+						page_title: "Jacky Forum - Zhujingqi",
+						online_0: "Online 0",
+						notifications: "Notifications",
+						nav_home: "Home",
+						nav_post: "Post",
+						nav_rank: "Rank",
+						nav_explore: "Explore",
+						nav_profile: "Profile",
+						username: "Username",
+						password: "Password",
+						login: "Login",
+						guest_mode: "Guest Mode",
+						no_account: "No account? Click to register",
+						register_title: "Register Jacky Account",
+						reg_password_again: "Enter password again",
+						register: "Register",
+						agree_terms: "By registering you agree to the",
+						terms: "Terms of Service",
+						remember_account: "Remember your username and password. Contact admin if registration fails.",
+						back_to_login: "Have an account? Back to login",
+						post_placeholder: "Share something (max 5000 chars)",
+						send: "Post",
+						insert_image: "Image",
+						insert_music: "Music",
+						custom_tag: "Custom tag (or select none)",
+						sensitive_label: "This post may contain sensitive content",
+						warn_placeholder: "Custom warning text (optional)",
+						bg_btn: "Background",
+						search_placeholder: "Search posts by content, tag, or @username",
+						search: "Search",
+						layout_list: "Feed",
+						layout_normal: "Normal",
+						announcement: "Announcement",
+						recent_updates: "Recent Updates",
+						stats: "Site Stats",
+						users_count: "Users: ",
+						posts_count: "Posts: ",
+						comments_count: "Comments: ",
+						share_forum: "Share Jacky Forum<br>with friends!<br>",
+						copy_link: "Copy link",
+						copied: "Copied",
+						today_fortune: "Today's Fortune",
+						get_fortune: "Get Fortune",
+						random_post: "Random Post",
+						loading: "Loading...",
+						no_posts: "No posts yet",
+						no_users: "None",
+						no_notifications: "No notifications",
+						notif_comment: "commented on your post",
+						notif_mention: "mentioned you",
+						notif_gift: "sent you a gift!",
+						notif_new: "New notification",
+						close: "Close",
+						delete: "Delete",
+						confirm_delete: "Confirm delete this post?",
+						irreversible: "This action cannot be undone",
+						confirm_delete_btn: "Confirm Delete",
+						edit: "Edit",
+						save: "Save",
+						cancel: "Cancel",
+						coins_insufficient: "Not enough coins",
+						shop: "Shop",
+						about: "About",
+						sponsor: "Sponsor",
+						download: "Get App",
+						badges: "Badges",
+						lottery: "Lottery",
+						lottery_title: "Coin Lottery",
+						lottery_desc: "10 coins per draw, 99 coins for 10 draws",
+						lottery_spin1: "Spin once (10 coins)",
+						lottery_spin10: "Spin 10x (99 coins)",
+						lottery_win_title: "10-draw Results",
+						lv_rules_title: "Level Rules",
+						lv_rules: ["Levels range from LV0 to LV11 (12 levels total)", "Different levels have different colors", "Auto upgrade when coins reach certain amounts", "Earn coins and level up!"],
+						coin_rules_title: "Coin Rules",
+						coin_rules: ["Post +5 coins", "Comment +3 coins", "Like +1 coin", "Dislike -1 coin", "Deleting posts, comments or unliking reduces corresponding coins", "Coins can be used for: leveling up, colored post backgrounds, badges, gifts, and lottery"],
+						my_posts: "View my posts",
+						their_posts: "View their posts",
+						edit_avatar: "Change avatar",
+						edit_bio: "Edit bio",
+						save_bio: "Save",
+						bio_placeholder: "No bio yet",
+						level_progress: "Need {diff} more coins to reach {next}",
+						max_level: "Max level!",
+						fortune_good: "Good: ",
+						fortune_bad: "Bad: ",
+						login_first: "Please log in first to use this feature",
+						go_login: "Go to login",
+						register_success: "Registration successful!",
+						login_welcome: "Welcome <b>{name}</b> to <b>Jacky</b> Forum!",
+						coin_plus: "Coins +{n}!",
+						coin_minus: "Coins -{n}!",
+						coin_msg_applied: "Background applied, coins -15",
+						post_deleted: "Post does not exist or has been deleted",
+						likers: "Likers",
+						dislikers: "Dislikers",
+						who_liked: "Who liked",
+						who_disliked: "Who disliked",
+						post_fail: "Post failed: ",
+						comment_fail: "Comment failed: ",
+						load_fail: "Load failed: ",
+						delete_fail: "Delete failed: ",
+						save_fail: "Save failed: ",
+						register_fail: "Registration failed: ",
+						error_occurred: "Error: ",
+						user_not_found: "User not found",
+						wrong_password: "Wrong password",
+						prompt_credentials: "Please enter username and password",
+						prompt_username_password: "Please enter username and password",
+						password_mismatch: "Passwords do not match",
+						username_invalid: "Username can only contain letters, numbers, - and _",
+						username_taken: "Please don't impersonate admins",
+						notif_all_read: "Mark all read",
+						notif_delete_all: "Delete all",
+						current_coins: "Current coins: ",
+						coins_colon: "Coins: ",
+						register_time: "Registered: ",
+						fortune_daji: "Great Luck",
+						fortune_ji: "Good Luck",
+						fortune_zhongping: "Average",
+						fortune_xiong: "Bad Luck",
+						fortune_daxiong: "Terrible Luck",
+						default_tags: ["Study", "Daily", "Funny", "Question"],
+						filter_tags: ["All", "Announcement", "Study", "Daily", "Funny", "Question", "Other"],
+						share: "Share",
+						link_copied: "Link copied",
+						view_more: "View More →",
+						show_content: "Show content",
+						expand: "Expand",
+						collapse: "Collapse",
+						load_image: "Click to load image",
+						comment_placeholder: "Comment...",
+						click_to_insert: "Click to insert",
+						guest_login_redirect: "Go to login",
+						coin_ban_msg: "You have been banned from earning coins!",
+						lottery_result_single: "{label} coins",
+						lottery_result_badge: "Badge earned: {label}!",
+						lose5: "-5",
+						lose2: "-2",
+						win5: "+5",
+						win8: "+8",
+						win12: "+12",
+						win20: "+20",
+						win50: "+50",
+						green_v: "Green V",
+						purple_star: "Purple Star",
+						blue_diamond: "Blue Diamond",
+						lv_names: ["LV0", "LV1", "LV2", "LV3", "LV4", "LV5", "LV6", "LV7", "LV8", "LV9", "LV10", "LV11", "MAX"],
+						green_v_shop: "Green V Badge",
+						purple_star_shop: "Purple Star Badge",
+						blue_diamond_shop: "Blue Diamond Badge",
+						equip: "Equip",
+						equipped: "Equipped",
+						coins_short: "coins",
+						gold_coin: "coins",
+						search_user: "Search username...",
+						editor_title: "Post",
+						explore_title: "Explore",
+						rank_title: "Leaderboard",
+						reg_terms: "<h3>Jacky Forum Terms of Service</h3><p>By registering or using Jacky Forum, you agree to the following terms:</p><ul><li>Do not post illegal content.</li><li>All content and design belong to Jacky Forum.</li><li>Keep your account credentials safe; you are responsible for any losses from leaks.</li><li>The forum reserves the right of final interpretation and may modify rules at any time.</li><li>The forum does not guarantee content accuracy or service availability.</li><li>Using the forum means you accept these terms and future updates.</li></ul><p>Questions? Contact <a href='mailto:jacky@zhujingqi.com'>jacky@zhujingqi.com</a></p>",
+						about_text: "<h2>About</h2><div style='text-align:left;'><b>Jacky Forum</b> is a web-based forum built with HTML, CSS, and JavaScript on the frontend, using SQL for the database.<br><br><b>How it works:</b> User, post, comment, and like data are stored in the database, fetched and updated via API.<br><b>Features:</b> Login/register system, posting and commenting, likes and deletes, user list, profile pages, theme switching.<br><b>Notice:</b> Do not post illegal content or abuse the system.<br><br>Found a bug? Report it at <a href='mailto:jacky@zhujingqi.com'>jacky@zhujingqi.com</a> or <a href='https://zhujingqi.com/me/contact.html'>contact</a><br></div><h6><a href='#'>Jacky Forum</a> · <a href='https://zhujingqi.com'>Zhujingqi</a></h6><h6>© Jacky Forum. All rights reserved.</h6>",
+						sponsor_text: "<h2>Sponsor</h2><a href='https://zhujingqi.com/money.html'>Click here to sponsor Jacky</a>",
+						download_text: "<h3>Get the Jacky Forum App</h3><h4>Windows</h4><details><summary>How to install?</summary><p>1. <a href='https://github.com/zhujingqi/download/releases/download/1.0.0/Jacky.Forum.Setup.1.0.0.exe'>Click to <b>download EXE installer</b></a><br>2. Run the installer to install the <b>desktop Jacky Forum</b><br>3. Enjoy a better experience!<h6>Note: Downloads may be slow in some regions.</h6></p></details><h4>iOS</h4><details><summary>How to install?</summary>Open <b>Jacky Forum</b> in Safari<br><img src='1.jpg' style='width:100px;margin-top:10px;' class='zoomable' /><img src='2.jpg' style='width:100px;margin-top:10px;' class='zoomable' /><img src='3.jpg' style='width:100px;margin-top:10px;' class='zoomable' /></details>",
+						music_hint: "Supports NetEase Cloud Music and QQ Music links",
+						image_hint: "Supports http/https image links",
+						insert_image_title: "Insert Image",
+						image_url_placeholder: "Image URL (http/https)",
+						music_url_placeholder: "NetEase/QQ Music link",
+						insert: "Insert",
+						please_input_image_url: "Please enter an image URL",
+						image_url_invalid: "Image URL must start with http:// or https://",
+						please_input_music_url: "Please enter a music link",
+						song_id_not_found: "Could not find song ID",
+						please_netease_qq: "Please enter a NetEase Cloud Music or QQ Music link",
+						bg_title: "Background",
+						bg_hint: "Spend 15 coins to add a colored background to this post",
+						confirm: "Confirm",
+						used: "Applied",
+						search_user_dots: "Search username...",
+						username_col: "Username",
+						coins_col: "Coins",
+						logout: "Logout",
+						welcome_new_users: "Welcome New Users",
+						no_online_users: "No users currently online",
+						current_online: "Currently online ",
+						person: " users",
+						notice_welcome: "🎉Welcome to <b>Jacky Forum</b> :)",
+						notice_updates: "· Guest mode<br>· Rank improvements<br>· Coin lottery<br>",
+						site_stats: "<strong>Site Stats</strong>",
+						discover_homepage: "Homepage",
+						discover_community: "Community",
+						discover_community_desc: "Zhujingqi Community",
+						discover_games: "Game Center",
+						discover_tools: "Tools",
+						discover_chat: "Online Chat Web App",
+						discover_wiki: "Jackypedia (coming soon)",
+						online_count: "Online {n}",
+						unknown: "Unknown",
+						someone: "Someone",
+						gift: "gift",
+						gift_received: "You received a {name} and it has been added to your coins!",
+						gift_received_desc: "{price} coins · recipient gets {gift} coins",
+						theme_system: "System",
+						theme_light: "Light",
+						theme_dark: "Dark",
+						jump_to: "Jump",
+					},
+					es: {
+						jacky_forum: "Jacky Foro",
+						page_title: "Jacky Foro - Zhujingqi",
+						online_0: "En línea 0",
+						notifications: "Notificaciones",
+						nav_home: "Inicio",
+						nav_post: "Publicar",
+						nav_rank: "Ranking",
+						nav_explore: "Explorar",
+						nav_profile: "Perfil",
+						username: "Usuario",
+						password: "Contraseña",
+						login: "Iniciar sesión",
+						guest_mode: "Modo invitado",
+						no_account: "¿Sin cuenta? Haga clic para registrarse",
+						register_title: "Registrar cuenta Jacky",
+						reg_password_again: "Ingrese la contraseña nuevamente",
+						register: "Registrarse",
+						agree_terms: "Al registrarse acepta los",
+						terms: "Términos de uso",
+						remember_account: "Recuerde su usuario y contraseña. Contacte al admin si falla el registro.",
+						back_to_login: "¿Ya tiene cuenta? Volver al inicio",
+						post_placeholder: "Comparta algo (máx. 5000 caracteres)",
+						send: "Publicar",
+						insert_image: "Imagen",
+						insert_music: "Música",
+						custom_tag: "Etiqueta personalizada (o ninguna)",
+						sensitive_label: "Esta publicación puede contener contenido sensible",
+						warn_placeholder: "Texto de advertencia (opcional)",
+						bg_btn: "Fondo",
+						search_placeholder: "Buscar por contenido, etiqueta o @usuario",
+						search: "Buscar",
+						layout_list: "Feed",
+						layout_normal: "Normal",
+						announcement: "Anuncio",
+						recent_updates: "Actualizaciones recientes",
+						stats: "Estadísticas",
+						users_count: "Usuarios: ",
+						posts_count: "Publicaciones: ",
+						comments_count: "Comentarios: ",
+						share_forum: "¡Comparta el Foro Jacky<br>con amigos!<br>",
+						copy_link: "Copiar enlace",
+						copied: "Copiado",
+						today_fortune: "Horóscopo",
+						get_fortune: "Obtener fortuna",
+						random_post: "Publicación aleatoria",
+						loading: "Cargando...",
+						no_posts: "Sin publicaciones aún",
+						no_users: "Ninguno",
+						no_notifications: "Sin notificaciones",
+						notif_comment: "comentó en tu publicación",
+						notif_mention: "te mencionó",
+						notif_gift: "¡te envió un regalo!",
+						notif_new: "Nueva notificación",
+						close: "Cerrar",
+						delete: "Eliminar",
+						confirm_delete: "¿Confirmar eliminación?",
+						irreversible: "Esta acción no se puede deshacer",
+						confirm_delete_btn: "Confirmar eliminar",
+						edit: "Editar",
+						save: "Guardar",
+						cancel: "Cancelar",
+						coins_insufficient: "Monedas insuficientes",
+						shop: "Tienda",
+						about: "Acerca de",
+						sponsor: "Patrocinar",
+						download: "Obtener App",
+						badges: "Insignias",
+						lottery: "Lotería",
+						lottery_title: "Lotería de monedas",
+						lottery_desc: "10 monedas por sorteo, 99 monedas por 10 sorteos",
+						lottery_spin1: "Girar una vez (10 monedas)",
+						lottery_spin10: "Girar 10x (99 monedas)",
+						lottery_win_title: "Resultados de 10 sorteos",
+						lv_rules_title: "Reglas de niveles",
+						lv_rules: ["Los niveles van de LV0 a LV11 (12 niveles total)", "Diferentes niveles tienen diferentes colores", "Actualización automática al alcanzar ciertas monedas", "¡Gane monedas y suba de nivel!"],
+						coin_rules_title: "Reglas de monedas",
+						coin_rules: ["Publicar +5 monedas", "Comentar +3 monedas", "Me gusta +1 moneda", "No me gusta -1 moneda", "Eliminar publicaciones, comentarios o quitar me gusta reduce las monedas correspondientes", "Las monedas se pueden usar para: subir de nivel, fondos de publicaciones, insignias, regalos y lotería"],
+						my_posts: "Ver mis publicaciones",
+						their_posts: "Ver sus publicaciones",
+						edit_avatar: "Cambiar avatar",
+						edit_bio: "Editar biografía",
+						save_bio: "Guardar",
+						bio_placeholder: "Sin biografía",
+						level_progress: "Necesita {diff} monedas más para {next}",
+						max_level: "¡Nivel máximo!",
+						fortune_good: "Bueno: ",
+						fortune_bad: "Malo: ",
+						login_first: "Inicie sesión primero para usar esta función",
+						go_login: "Ir a iniciar sesión",
+						register_success: "¡Registro exitoso!",
+						login_welcome: "¡Bienvenido <b>{name}</b> al <b>Jacky</b> Foro!",
+						coin_plus: "¡Monedas +{n}!",
+						coin_minus: "¡Monedas -{n}!",
+						coin_msg_applied: "Fondo aplicado, monedas -15",
+						post_deleted: "La publicación no existe o ha sido eliminada",
+						likers: "Quienes dieron me gusta",
+						dislikers: "Quienes no gustaron",
+						who_liked: "Quién dio me gusta",
+						who_disliked: "Quién no gustó",
+						post_fail: "Error al publicar: ",
+						comment_fail: "Error al comentar: ",
+						load_fail: "Error al cargar: ",
+						delete_fail: "Error al eliminar: ",
+						save_fail: "Error al guardar: ",
+						register_fail: "Error al registrarse: ",
+						error_occurred: "Error: ",
+						user_not_found: "Usuario no encontrado",
+						wrong_password: "Contraseña incorrecta",
+						prompt_credentials: "Ingrese usuario y contraseña",
+						prompt_username_password: "Ingrese usuario y contraseña",
+						password_mismatch: "Las contraseñas no coinciden",
+						username_invalid: "El usuario solo puede contener letras, números, - y _",
+						username_taken: "No se haga pasar por administradores",
+						notif_all_read: "Marcar todo leído",
+						notif_delete_all: "Eliminar todo",
+						current_coins: "Monedas actuales: ",
+						coins_colon: "Monedas: ",
+						register_time: "Registrado: ",
+						fortune_daji: "Gran Suerte",
+						fortune_ji: "Buena Suerte",
+						fortune_zhongping: "Normal",
+						fortune_xiong: "Mala Suerte",
+						fortune_daxiong: "Pésima Suerte",
+						default_tags: ["Estudio", "Diario", "Divertido", "Pregunta"],
+						filter_tags: ["Todos", "Anuncio", "Estudio", "Diario", "Divertido", "Pregunta", "Otro"],
+						share: "Compartir",
+						link_copied: "Enlace copiado",
+						view_more: "Ver más →",
+						show_content: "Mostrar contenido",
+						expand: "Expandir",
+						collapse: "Contraer",
+						load_image: "Clic para cargar imagen",
+						comment_placeholder: "Comentar...",
+						click_to_insert: "Clic para insertar",
+						guest_login_redirect: "Ir a iniciar sesión",
+						coin_ban_msg: "¡Se le ha prohibido ganar monedas!",
+						lottery_result_single: "{label} monedas",
+						lottery_result_badge: "¡Insignia obtenida: {label}!",
+						lose5: "-5",
+						lose2: "-2",
+						win5: "+5",
+						win8: "+8",
+						win12: "+12",
+						win20: "+20",
+						win50: "+50",
+						green_v: "V Verde",
+						purple_star: "Estrella Púrpura",
+						blue_diamond: "Diamante Azul",
+						lv_names: ["LV0", "LV1", "LV2", "LV3", "LV4", "LV5", "LV6", "LV7", "LV8", "LV9", "LV10", "LV11", "MAX"],
+						green_v_shop: "Insignia V Verde",
+						purple_star_shop: "Insignia Estrella Púrpura",
+						blue_diamond_shop: "Insignia Diamante Azul",
+						equip: "Equipar",
+						equipped: "Equipado",
+						coins_short: "monedas",
+						gold_coin: "monedas",
+						search_user: "Buscar usuario...",
+						editor_title: "Publicar",
+						explore_title: "Explorar",
+						rank_title: "Clasificación",
+						reg_terms: "<h3>Términos de uso del Foro Jacky</h3><p>Al registrarse o usar el Foro Jacky, acepta los siguientes términos:</p><ul><li>No publique contenido ilegal.</li><li>Todo el contenido y diseño pertenecen al Foro Jacky.</li><li>Mantenga seguras sus credenciales; usted es responsable de cualquier pérdida por filtraciones.</li><li>El foro se reserva el derecho de interpretación final y puede modificar las reglas en cualquier momento.</li><li>El foro no garantiza la precisión del contenido ni la disponibilidad del servicio.</li><li>Usar el foro significa que acepta estos términos y sus futuras actualizaciones.</li></ul><p>¿Preguntas? Contacte <a href='mailto:jacky@zhujingqi.com'>jacky@zhujingqi.com</a></p>",
+						about_text: "<h2>Acerca de</h2><div style='text-align:left;'><b>Foro Jacky</b> es un foro web construido con HTML, CSS y JavaScript en el frontend, usando SQL para la base de datos.<br><br><b>Cómo funciona:</b> Los datos de usuarios, publicaciones, comentarios y me gusta se almacenan en la base de datos y se obtienen/actualizan mediante API.<br><b>Características:</b> Sistema de inicio de sesión/registro, publicar y comentar, me gusta y eliminación, lista de usuarios, perfiles, cambio de tema.<br><b>Aviso:</b> No publique contenido ilegal ni abuse del sistema.<br><br>¿Encontró un error? Repórtelo en <a href='mailto:jacky@zhujingqi.com'>jacky@zhujingqi.com</a> o <a href='https://zhujingqi.com/me/contact.html'>contacte</a><br></div><h6><a href='#'>Foro Jacky</a> · <a href='https://zhujingqi.com'>Zhujingqi</a></h6><h6>© Jacky Forum. All rights reserved.</h6>",
+						sponsor_text: "<h2>Patrocinar</h2><a href='https://zhujingqi.com/money.html'>Haga clic aquí para patrocinar a Jacky</a>",
+						download_text: "<h3>Obtenga la App del Foro Jacky</h3><h4>Windows</h4><details><summary>¿Cómo instalar?</summary><p>1. <a href='https://github.com/zhujingqi/download/releases/download/1.0.0/Jacky.Forum.Setup.1.0.0.exe'>Haga clic para <b>descargar el instalador EXE</b></a><br>2. Ejecute el instalador para instalar el <b>Foro Jacky de escritorio</b><br>3. ¡Disfrute de una mejor experiencia!<h6>Nota: Las descargas pueden ser lentas en algunas regiones.</h6></p></details><h4>iOS</h4><details><summary>¿Cómo instalar?</summary>Abra <b>Foro Jacky</b> en Safari<br><img src='1.jpg' style='width:100px;margin-top:10px;' class='zoomable' /><img src='2.jpg' style='width:100px;margin-top:10px;' class='zoomable' /><img src='3.jpg' style='width:100px;margin-top:10px;' class='zoomable' /></details>",
+						music_hint: "Admite enlaces de NetEase Cloud Music y QQ Music",
+						image_hint: "Admite enlaces de imágenes http/https",
+						insert_image_title: "Insertar imagen",
+						image_url_placeholder: "URL de imagen (http/https)",
+						music_url_placeholder: "Enlace de NetEase/QQ Music",
+						insert: "Insertar",
+						please_input_image_url: "Ingrese una URL de imagen",
+						image_url_invalid: "La URL debe comenzar con http:// o https://",
+						please_input_music_url: "Ingrese un enlace de música",
+						song_id_not_found: "No se encontró el ID de la canción",
+						please_netease_qq: "Ingrese un enlace de NetEase Cloud Music o QQ Music",
+						bg_title: "Fondo",
+						bg_hint: "Gaste 15 monedas para añadir un fondo de color a esta publicación",
+						confirm: "Confirmar",
+						used: "Aplicado",
+						search_user_dots: "Buscar usuario...",
+						username_col: "Usuario",
+						coins_col: "Monedas",
+						logout: "Cerrar sesión",
+						welcome_new_users: "Nuevos usuarios",
+						no_online_users: "No hay usuarios en línea",
+						current_online: "En línea ",
+						person: " usuarios",
+						notice_welcome: "🎉Bienvenido al <b>Foro Jacky</b> :)",
+						notice_updates: "· Modo invitado<br>· Mejoras en ranking<br>· Lotería de monedas<br>",
+						site_stats: "<strong>Estadísticas del sitio</strong>",
+						discover_homepage: "Página principal",
+						discover_community: "Comunidad",
+						discover_community_desc: "Comunidad Zhujingqi",
+						discover_games: "Centro de juegos",
+						discover_tools: "Herramientas",
+						discover_chat: "Chat web en línea",
+						discover_wiki: "Jackypedia (próximamente)",
+						online_count: "En línea {n}",
+						unknown: "Desconocido",
+						someone: "Alguien",
+						gift: "regalo",
+						gift_received: "¡Recibiste un {name} y se ha añadido a tus monedas!",
+						gift_received_desc: "{price} monedas · el destinatario recibe {gift} monedas",
+						theme_system: "Sistema",
+						theme_light: "Claro",
+						theme_dark: "Oscuro",
+						jump_to: "Saltar",
+					},
+					de: {
+						jacky_forum: "Jacky Forum",
+						page_title: "Jacky Forum - Zhujingqi",
+						online_0: "Online 0",
+						notifications: "Benachrichtigungen",
+						nav_home: "Start",
+						nav_post: "Beitrag",
+						nav_rank: "Rangliste",
+						nav_explore: "Entdecken",
+						nav_profile: "Profil",
+						username: "Benutzername",
+						password: "Passwort",
+						login: "Anmelden",
+						guest_mode: "Gastmodus",
+						no_account: "Kein Konto? Hier registrieren",
+						register_title: "Jacky Konto registrieren",
+						reg_password_again: "Passwort erneut eingeben",
+						register: "Registrieren",
+						agree_terms: "Mit der Registrierung stimmen Sie den",
+						terms: "Nutzungsbedingungen",
+						remember_account: "Merken Sie sich Benutzername und Passwort. Kontaktieren Sie den Admin bei Problemen.",
+						back_to_login: "Bereits ein Konto? Zurück zum Login",
+						post_placeholder: "Teilen Sie etwas (max. 5000 Zeichen)",
+						send: "Veröffentlichen",
+						insert_image: "Bild",
+						insert_music: "Musik",
+						custom_tag: "Benutzerdefiniertes Tag (oder keins)",
+						sensitive_label: "Dieser Beitrag könnte sensible Inhalte enthalten",
+						warn_placeholder: "Benutzerdefinierter Warntext (optional)",
+						bg_btn: "Hintergrund",
+						search_placeholder: "Beiträge suchen nach Inhalt, Tag oder @Benutzername",
+						search: "Suchen",
+						layout_list: "Feed",
+						layout_normal: "Normal",
+						announcement: "Ankündigung",
+						recent_updates: "Neueste Updates",
+						stats: "Seitenstatistiken",
+						users_count: "Benutzer: ",
+						posts_count: "Beiträge: ",
+						comments_count: "Kommentare: ",
+						share_forum: "Teilen Sie das Jacky Forum<br>mit Freunden!<br>",
+						copy_link: "Link kopieren",
+						copied: "Kopiert",
+						today_fortune: "Heutiges Orakel",
+						get_fortune: "Orakel holen",
+						random_post: "Zufälliger Beitrag",
+						loading: "Laden...",
+						no_posts: "Noch keine Beiträge",
+						no_users: "Keine",
+						no_notifications: "Keine Benachrichtigungen",
+						notif_comment: "hat deinen Beitrag kommentiert",
+						notif_mention: "hat dich erwähnt",
+						notif_gift: "hat dir ein Geschenk gesendet!",
+						notif_new: "Neue Benachrichtigung",
+						close: "Schließen",
+						delete: "Löschen",
+						confirm_delete: "Löschen bestätigen?",
+						irreversible: "Diese Aktion kann nicht rückgängig gemacht werden",
+						confirm_delete_btn: "Löschen bestätigen",
+						edit: "Bearbeiten",
+						save: "Speichern",
+						cancel: "Abbrechen",
+						coins_insufficient: "Nicht genug Münzen",
+						shop: "Shop",
+						about: "Über",
+						sponsor: "Spenden",
+						download: "App herunterladen",
+						badges: "Abzeichen",
+						lottery: "Lotterie",
+						lottery_title: "Münz-Lotterie",
+						lottery_desc: "10 Münzen pro Drehung, 99 Münzen für 10 Drehungen",
+						lottery_spin1: "Einmal drehen (10 Münzen)",
+						lottery_spin10: "10x drehen (99 Münzen)",
+						lottery_win_title: "Ergebnisse der 10er-Drehung",
+						lv_rules_title: "Level-Regeln",
+						lv_rules: ["Level reichen von LV0 bis LV11 (insgesamt 12 Level)", "Verschiedene Level haben verschiedene Farben", "Automatischer Aufstieg beim Erreichen bestimmter Münzanzahlen", "Sammle Münzen und steige auf!"],
+						coin_rules_title: "Münz-Regeln",
+						coin_rules: ["Beitrag +5 Münzen", "Kommentar +3 Münzen", "Gefällt mir +1 Münze", "Gefällt mir nicht -1 Münze", "Löschen von Beiträgen, Kommentaren oder Zurücknehmen von Likes reduziert entsprechende Münzen", "Münzen können verwendet werden für: Levelaufstieg, farbige Beitragshintergründe, Abzeichen, Geschenke und Lotterie"],
+						my_posts: "Meine Beiträge anzeigen",
+						their_posts: "Beiträge anzeigen",
+						edit_avatar: "Avatar ändern",
+						edit_bio: "Bio bearbeiten",
+						save_bio: "Speichern",
+						bio_placeholder: "Keine Bio",
+						level_progress: "Noch {diff} Münzen bis {next}",
+						max_level: "Maximales Level!",
+						fortune_good: "Gut: ",
+						fortune_bad: "Schlecht: ",
+						login_first: "Bitte melden Sie sich zuerst an",
+						go_login: "Zum Login",
+						register_success: "Registrierung erfolgreich!",
+						login_welcome: "Willkommen <b>{name}</b> im <b>Jacky</b> Forum!",
+						coin_plus: "Münzen +{n}!",
+						coin_minus: "Münzen -{n}!",
+						coin_msg_applied: "Hintergrund angewendet, Münzen -15",
+						post_deleted: "Beitrag existiert nicht oder wurde gelöscht",
+						likers: "Gefällt mir",
+						dislikers: "Gefällt nicht",
+						who_liked: "Wer fand gut",
+						who_disliked: "Wer fand schlecht",
+						post_fail: "Beitrag fehlgeschlagen: ",
+						comment_fail: "Kommentar fehlgeschlagen: ",
+						load_fail: "Laden fehlgeschlagen: ",
+						delete_fail: "Löschen fehlgeschlagen: ",
+						save_fail: "Speichern fehlgeschlagen: ",
+						register_fail: "Registrierung fehlgeschlagen: ",
+						error_occurred: "Fehler: ",
+						user_not_found: "Benutzer nicht gefunden",
+						wrong_password: "Falsches Passwort",
+						prompt_credentials: "Bitte Benutzername und Passwort eingeben",
+						prompt_username_password: "Bitte Benutzername und Passwort eingeben",
+						password_mismatch: "Passwörter stimmen nicht überein",
+						username_invalid: "Benutzername darf nur Buchstaben, Zahlen, - und _ enthalten",
+						username_taken: "Bitte nicht als Admin ausgeben",
+						notif_all_read: "Alle als gelesen",
+						notif_delete_all: "Alle löschen",
+						current_coins: "Aktuelle Münzen: ",
+						coins_colon: "Münzen: ",
+						register_time: "Registriert: ",
+						fortune_daji: "Großes Glück",
+						fortune_ji: "Glück",
+						fortune_zhongping: "Mittel",
+						fortune_xiong: "Pech",
+						fortune_daxiong: "Großes Pech",
+						default_tags: ["Lernen", "Alltag", "Lustig", "Frage"],
+						filter_tags: ["Alle", "Ankündigung", "Lernen", "Alltag", "Lustig", "Frage", "Sonstiges"],
+						share: "Teilen",
+						link_copied: "Link kopiert",
+						view_more: "Mehr anzeigen →",
+						show_content: "Inhalt anzeigen",
+						expand: "Erweitern",
+						collapse: "Einklappen",
+						load_image: "Klicken zum Laden des Bildes",
+						comment_placeholder: "Kommentieren...",
+						click_to_insert: "Klicken zum Einfügen",
+						guest_login_redirect: "Zum Login",
+						coin_ban_msg: "Sie wurden vom Münzverdienen ausgeschlossen!",
+						lottery_result_single: "{label} Münzen",
+						lottery_result_badge: "Abzeichen erhalten: {label}!",
+						lose5: "-5",
+						lose2: "-2",
+						win5: "+5",
+						win8: "+8",
+						win12: "+12",
+						win20: "+20",
+						win50: "+50",
+						green_v: "Grünes V",
+						purple_star: "Lila Stern",
+						blue_diamond: "Blauer Diamant",
+						lv_names: ["LV0", "LV1", "LV2", "LV3", "LV4", "LV5", "LV6", "LV7", "LV8", "LV9", "LV10", "LV11", "MAX"],
+						green_v_shop: "Grünes V-Abzeichen",
+						purple_star_shop: "Lila Stern-Abzeichen",
+						blue_diamond_shop: "Blauer Diamant-Abzeichen",
+						equip: "Ausrüsten",
+						equipped: "Ausgerüstet",
+						coins_short: "Münzen",
+						gold_coin: "Münzen",
+						search_user: "Benutzer suchen...",
+						editor_title: "Beitrag",
+						explore_title: "Entdecken",
+						rank_title: "Rangliste",
+						reg_terms: "<h3>Jacky Forum Nutzungsbedingungen</h3><p>Mit der Registrierung oder Nutzung des Jacky Forums stimmen Sie folgenden Bedingungen zu:</p><ul><li>Keine illegalen Inhalte veröffentlichen.</li><li>Alle Inhalte und Designs gehören dem Jacky Forum.</li><li>Bewahren Sie Ihre Zugangsdaten sicher auf; Sie haften für Verluste durch Datenlecks.</li><li>Das Forum behält sich das Recht auf endgültige Auslegung vor und kann Regeln jederzeit ändern.</li><li>Das Forum garantiert weder inhaltliche Richtigkeit noch dauerhafte Verfügbarkeit.</li><li>Die Nutzung des Forums bedeutet die Zustimmung zu diesen Bedingungen.</li></ul><p>Fragen? Kontaktieren Sie <a href='mailto:jacky@zhujingqi.com'>jacky@zhujingqi.com</a></p>",
+						about_text: "<h2>Über</h2><div style='text-align:left;'><b>Jacky Forum</b> ist ein webbasiertes Forum mit HTML, CSS und JavaScript im Frontend und SQL-Datenbank.<br><br><b>Wie es funktioniert:</b> Benutzer-, Beitrags-, Kommentar- und Like-Daten werden in der Datenbank gespeichert und über API abgerufen/aktualisiert.<br><b>Funktionen:</b> Login/Registrierung, Beiträge und Kommentare, Likes und Löschungen, Benutzerliste, Profile, Designwechsel.<br><b>Hinweis:</b> Keine illegalen Inhalte posten oder System missbrauchen.<br><br>Fehler gefunden? Melden Sie diese an <a href='mailto:jacky@zhujingqi.com'>jacky@zhujingqi.com</a> oder <a href='https://zhujingqi.com/me/contact.html'>Kontakt</a><br></div><h6><a href='#'>Jacky Forum</a> · <a href='https://zhujingqi.com'>Zhujingqi</a></h6><h6>© Jacky Forum. All rights reserved.</h6>",
+						sponsor_text: "<h2>Spenden</h2><a href='https://zhujingqi.com/money.html'>Hier klicken, um Jacky zu unterstützen</a>",
+						download_text: "<h3>Jacky Forum App herunterladen</h3><h4>Windows</h4><details><summary>Wie installieren?</summary><p>1. <a href='https://github.com/zhujingqi/download/releases/download/1.0.0/Jacky.Forum.Setup.1.0.0.exe'><b>EXE-Installer herunterladen</b></a><br>2. Installer ausführen, um <b>Jacky Forum Desktop</b> zu installieren<br>3. Genießen Sie ein besseres Erlebnis!<h6>Hinweis: Downloads können in manchen Regionen langsam sein.</h6></p></details><h4>iOS</h4><details><summary>Wie installieren?</summary>Öffnen Sie <b>Jacky Forum</b> in Safari<br><img src='1.jpg' style='width:100px;margin-top:10px;' class='zoomable' /><img src='2.jpg' style='width:100px;margin-top:10px;' class='zoomable' /><img src='3.jpg' style='width:100px;margin-top:10px;' class='zoomable' /></details>",
+						music_hint: "Unterstützt NetEase Cloud Music und QQ Music Links",
+						image_hint: "Unterstützt http/https Bildlinks",
+						insert_image_title: "Bild einfügen",
+						image_url_placeholder: "Bild-URL (http/https)",
+						music_url_placeholder: "NetEase/QQ Music Link",
+						insert: "Einfügen",
+						please_input_image_url: "Bitte geben Sie eine Bild-URL ein",
+						image_url_invalid: "Bild-URL muss mit http:// oder https:// beginnen",
+						please_input_music_url: "Bitte geben Sie einen Musik-Link ein",
+						song_id_not_found: "Song-ID nicht gefunden",
+						please_netease_qq: "Bitte geben Sie einen NetEase Cloud Music oder QQ Music Link ein",
+						bg_title: "Hintergrund",
+						bg_hint: "Geben Sie 15 Münzen aus, um diesem Beitrag einen farbigen Hintergrund zu geben",
+						confirm: "Bestätigen",
+						used: "Angewendet",
+						search_user_dots: "Benutzer suchen...",
+						username_col: "Benutzername",
+						coins_col: "Münzen",
+						logout: "Abmelden",
+						welcome_new_users: "Neue Benutzer willkommen",
+						no_online_users: "Derzeit keine Benutzer online",
+						current_online: "Derzeit online ",
+						person: " Benutzer",
+						notice_welcome: "🎉Willkommen im <b>Jacky Forum</b> :)",
+						notice_updates: "· Gastmodus<br>· Ranglistenverbesserungen<br>· Münz-Lotterie<br>",
+						site_stats: "<strong>Seitenstatistiken</strong>",
+						discover_homepage: "Startseite",
+						discover_community: "Community",
+						discover_community_desc: "Zhujingqi Community",
+						discover_games: "Spielezentrum",
+						discover_tools: "Werkzeuge",
+						discover_chat: "Online-Chat-WebApp",
+						discover_wiki: "Jackypedia (demnächst)",
+						online_count: "Online {n}",
+						unknown: "Unbekannt",
+						someone: "Jemand",
+						gift: "Geschenk",
+						gift_received: "Du hast ein {name} erhalten! Es wurde deinen Münzen gutgeschrieben.",
+						gift_received_desc: "{price} Münzen · Empfänger erhält {gift} Münzen",
+						theme_system: "System",
+						theme_light: "Hell",
+						theme_dark: "Dunkel",
+						jump_to: "Springen",
+					}
+				};
+
+				function detectLang() {
+					const navLang = (navigator.language || navigator.userLanguage || "zh").toLowerCase();
+					if (navLang.startsWith("zh")) {
+						if (navLang === "zh-tw" || navLang === "zh-hk" || navLang === "zh-mo" || navLang.includes("hant")) {
+							return "zh-TW";
+						}
+						return "zh";
+					}
+					if (navLang.startsWith("es")) return "es";
+					if (navLang.startsWith("de")) return "de";
+					return "en";
+				}
+
+				let currentLang = localStorage.getItem("forumLang") || detectLang();
+				let STRINGS = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+
+				function __(key, ...args) {
+					let s = STRINGS[key];
+					if (s === undefined) s = (TRANSLATIONS.zh[key] !== undefined ? TRANSLATIONS.zh[key] : key);
+					if (typeof s === 'string' && args.length) {
+						for (const arg of args) {
+							if (typeof arg === 'object') {
+								for (const [k, v] of Object.entries(arg)) {
+									s = s.replace(new RegExp(`\\{${k}\\}`, 'g'), v);
+								}
+							}
+						}
+					}
+					return s;
+				}
+
+				function getTranslatedList(key) {
+					const val = STRINGS[key];
+					if (Array.isArray(val)) return val;
+					if (TRANSLATIONS.zh[key] && Array.isArray(TRANSLATIONS.zh[key])) return TRANSLATIONS.zh[key];
+					return [];
+				}
+
+				function applyStaticTranslations() {
+					document.querySelectorAll("[data-i18n]").forEach(el => {
+						const key = el.dataset.i18n;
+						if (el.tagName === "TITLE") {
+							document.title = __(key);
+						} else {
+							el.innerHTML = __(key);
+						}
+					});
+					document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+						const key = el.dataset.i18nPlaceholder;
+						el.placeholder = __(key);
+					});
+				}
+
+				function setLanguage(lang) {
+					currentLang = lang;
+					localStorage.setItem("forumLang", lang);
+					STRINGS = TRANSLATIONS[lang] || TRANSLATIONS.en;
+					applyStaticTranslations();
+					document.querySelectorAll("[data-lang-switch]").forEach(sel => sel.value = lang);
+					// Refresh dynamic content
+					if (currentUser || guestMode) {
+						if (currentPage === "main" || !currentPage) {
+							loadStats(true);
+							loadPosts(postPage || 1);
+							loadOnlineUsers();
+						}
+						if (currentUser) refreshNotificationBadge();
+					}
+				}
+
+				document.querySelectorAll("[data-lang-switch]").forEach(sel => {
+					sel.value = currentLang;
+					sel.addEventListener("change", () => setLanguage(sel.value));
+				});
+
+				applyStaticTranslations();
+
 				let currentUser = null;
 				let guestMode = false;
 				let currentPage = "home";
@@ -2644,7 +3816,7 @@
 				function syncLayoutBtn() {
 					const btn = $("layoutBtn");
 					if (!btn) return;
-					btn.textContent = postLayout === "dense" ? "常规" : "信息流";
+					btn.textContent = postLayout === "dense" ? __('layout_normal') : __('layout_list');
 				}
 
 				function syncLayoutMode() {
@@ -2658,10 +3830,10 @@
 						if ($("totalPosts")) $("totalPosts").textContent = d.postCount || 0;
 						if ($("statsBox")) {
 							$("statsBox").innerHTML = `
-								<strong>全站统计</strong><br>
-								用户数：${d.userCount || 0}<br>
-								帖子数：${d.postCount || 0}<br>
-								评论数：${d.commentCount || 0}<br>
+								${__('site_stats')}<br>
+								${__('users_count')}${d.userCount || 0}<br>
+								${__('posts_count')}${d.postCount || 0}<br>
+								${__('comments_count')}${d.commentCount || 0}<br>
 							`;
 						}
 						totalPostCount = d.postCount || 0;
@@ -2697,10 +3869,10 @@
 						if ($("totalPosts") && !postErr) $("totalPosts").textContent = postCount || 0;
 						if ($("statsBox")) {
 							$("statsBox").innerHTML = `
-								<strong>全站统计</strong><br>
-								用户数：${userCount || 0}<br>
-								帖子数：${postCount || 0}<br>
-								评论数：${commentCount || 0}<br>
+								${__('site_stats')}<br>
+								${__('users_count')}${userCount || 0}<br>
+								${__('posts_count')}${postCount || 0}<br>
+								${__('comments_count')}${commentCount || 0}<br>
 							`;
 						}
 						if (!postErr) {
@@ -2785,19 +3957,23 @@
 					return "";
 				}
 
+				function getShopItemName(id) {
+					const names = { green_v: 'green_v_shop', purple_star: 'purple_star_shop', blue_diamond: 'blue_diamond_shop' };
+					return __(names[id] || id);
+				}
 				const SHOP_ITEMS = [{
 						id: 'green_v',
-						name: '绿色V标',
+						get name() { return getShopItemName('green_v'); },
 						price: 500
 					},
 					{
 						id: 'purple_star',
-						name: '紫星徽章',
+						get name() { return getShopItemName('purple_star'); },
 						price: 400
 					},
 					{
 						id: 'blue_diamond',
-						name: '蓝钻徽章',
+						get name() { return getShopItemName('blue_diamond'); },
 						price: 300
 					},
 					// {
@@ -2868,7 +4044,7 @@
 							<img class="avatar" src="${getAvatar(u)}" onerror="this.onerror=null;this.src='head.svg'">
 							<div style="min-width:0;">
 								<div><b>${u.name}</b></div>
-								<div class="time">点一下插入</div>
+								<div class="time">${__('click_to_insert')}</div>
 							</div>
 						</div>
 					`).join("");
@@ -3061,22 +4237,10 @@
 				};
 				$("termsBtn").onclick = () => {
 					document.querySelector(".modalBox").style.width = "800px";
-					modal(`
-<h3>Jacky 论坛 用户协议</h3>
-<p>注册或使用 Jacky 论坛，即表示您同意以下条款：</p>
-<ul>
-	<li>禁止发布违法内容。</li>
-    <li>所有内容和设计归 Jacky 论坛 所有。</li>
-    <li>请妥善保管账号和密码，因账号泄露造成的损失由用户自行承担。</li>
-    <li>本论坛对内容及服务拥有最终解释权，并可随时修改协议或规则。</li>
-    <li>本论坛不保证内容绝对正确或服务持续可用。</li>
-    <li>使用本论坛即表示您接受本协议及其未来更新。</li>
-</ul>
-<p>如有疑问，请联系 <a href="mailto:jacky@zhujingqi.com">jacky@zhujingqi.com</a></p>
-					`);
+					modal(__('reg_terms'));
 				}
 
-				$("bgBuyBtn").textContent = selectedPostBg ? "已使用" : "背景";
+				$("bgBuyBtn").textContent = selectedPostBg ? __('used') : __('bg_btn');
 				$("bgBuyBtn").onclick = openPostBgPicker;
 				const warnTextInput = $("warnText");
 				$("isSensitive").onchange = () => {
@@ -3093,19 +4257,19 @@
 				function openImagePicker() {
 					document.querySelector(".modalBox").style.width = "420px";
 					modal(`
-		<h3>插入图片</h3>
-		<input id="imgUrlInput" placeholder="图片链接（http/https）" style="width:100%;">
+		<h3>${__('insert_image_title')}</h3>
+		<input id="imgUrlInput" placeholder="${__('image_url_placeholder')}" style="width:100%;">
 		<div style="margin-top:8px;font-size:12px;color:var(--sub);text-align:left;">
-			提示：支持 http/https 图片链接
+			${__('image_hint')}
 		</div>
 		<div style="margin-top:14px;">
-			<button id="imgApplyBtn">插入</button>
+			<button id="imgApplyBtn">${__('insert')}</button>
 		</div>
 					`);
 					$("imgApplyBtn").onclick = () => {
 						const url = $("imgUrlInput").value.trim();
-						if (!url) return modal("请输入图片链接");
-						if (!/^https?:\/\//i.test(url)) return modal("图片链接必须以 http:// 或 https:// 开头");
+						if (!url) return modal(__('please_input_image_url'));
+						if (!/^https?:\/\//i.test(url)) return modal(__('image_url_invalid'));
 						const textArea = $("text");
 						textArea.value += (textArea.value ? "\n" : "") + `[img:${url}]` + "\n";
 						$("modal").classList.add("hidden");
@@ -3116,30 +4280,30 @@
 				function openMusicPicker() {
 					document.querySelector(".modalBox").style.width = "420px";
 					modal(`
-		<h3>插入音乐</h3>
-		<input id="musicUrlInput" placeholder="网易云/QQ音乐链接" style="width:100%;">
+		<h3>${__('insert_music')}</h3>
+		<input id="musicUrlInput" placeholder="${__('music_url_placeholder')}" style="width:100%;">
 		<div style="margin-top:8px;font-size:12px;color:var(--sub);text-align:left;">
-			提示：支持网易云音乐和 QQ 音乐歌曲链接
+			${__('music_hint')}
 		</div>
 		<div style="margin-top:14px;">
-			<button id="musicApplyBtn">插入</button>
+			<button id="musicApplyBtn">${__('insert')}</button>
 		</div>
 					`);
 					$("musicApplyBtn").onclick = () => {
 						const url = $("musicUrlInput").value.trim();
-						if (!url) return modal("请输入音乐链接");
+						if (!url) return modal(__('please_input_music_url'));
 						const textArea = $("text");
 						let marker;
 						if (/music\.163\.com/i.test(url)) {
 							const idMatch = url.match(/id=(\d+)/);
-							if (!idMatch) return modal("没找到歌曲 id");
+							if (!idMatch) return modal(__('song_id_not_found'));
 							marker = `[[music:netease:${idMatch[1]}]]`;
 						} else if (/y\.qq\.com/i.test(url)) {
 							const idMatch = url.match(/songid=(\d+)/);
-							if (!idMatch) return modal("没找到歌曲 id");
+							if (!idMatch) return modal(__('song_id_not_found'));
 							marker = `[[music:qq:${idMatch[1]}]]`;
 						} else {
-							return modal("请填写网易云音乐或 QQ 音乐链接");
+							return modal(__('please_netease_qq'));
 						}
 						textArea.value += (textArea.value ? "\n" : "") + marker + "\n";
 						$("modal").classList.add("hidden");
@@ -3151,7 +4315,7 @@
 					let text = String(content || "").trim();
 					let bg = null,
 						warn = false,
-						warnText = "可能包含不适宜的内容",
+						warnText = __('sensitive_label'),
 						music = null,
 						img = null;
 					const prefixMatch = text.match(/^(\[\[bg:(.+?)\]\]|\[\[warn(?::([^\]]+))?\]\])+/);
@@ -3204,10 +4368,10 @@
 					}
 					if (meta.img) {
 						html +=
-							`<div style="margin:8px 0;"><button class="loadImgBtn" data-src="${escapeAttr(meta.img)}" style="width:100%;padding:12px;border-radius:20px;background:var(--card);color:var(--text);font-size:16px;cursor:pointer;border:1px solid #ccc;text-align:center;transition:.2s;" onmouseover="this.style.background='var(--grad)';this.style.color='#fff'" onmouseout="this.style.background='';this.style.color=''">点击加载图片</button></div>`;
+							`<div style="margin:8px 0;"><button class="loadImgBtn" data-src="${escapeAttr(meta.img)}" style="width:100%;padding:12px;border-radius:20px;background:var(--card);color:var(--text);font-size:16px;cursor:pointer;border:1px solid #ccc;text-align:center;transition:.2s;" onmouseover="this.style.background='var(--grad)';this.style.color='#fff'" onmouseout="this.style.background='';this.style.color=''">${__('load_image')}</button></div>`;
 					}
 					html += needFold ?
-						`<span class="longPostText">${foldedText}</span><button class="toggleLongPost inline">展开</button>` :
+						`<span class="longPostText">${foldedText}</span><button class="toggleLongPost inline">${__('expand')}</button>` :
 						(meta.content || "");
 					box.innerHTML = html;
 					await ensureAllUsersCache();
@@ -3228,7 +4392,7 @@
 							const l = box.querySelector(".longPostText");
 							if (l) l.innerHTML = e ? meta.content : foldedText;
 							linkifyMentions(box);
-							t.textContent = e ? "收起" : "展开";
+							t.textContent = e ? __('collapse') : __('expand');
 						};
 					}
 				}
@@ -3250,13 +4414,13 @@
 					let u = $("regUser").value.trim();
 					let p1 = $("regPass").value.trim();
 					let p2 = $("regPass2").value.trim();
-					if (!u || !p1 || !p2) return modal("请输入用户名和密码");
-					if (p1 !== p2) return modal("两次密码不一致");
+					if (!u || !p1 || !p2) return modal(__('prompt_username_password'));
+					if (p1 !== p2) return modal(__('password_mismatch'));
 					if (!/^[A-Za-z0-9\-_áéíóúñÁÉÍÓÚÑäöüßÄÖÜ]+$/.test(u)) {
-						return modal("用户名只允许字母、数字、- 和 _");
+						return modal(__('username_invalid'));
 					}
 					if (/jacky|admin/i.test(u)) {
-						return modal("请勿有冒充管理员的想法");
+						return modal(__('username_taken'));
 					}
 					let passHash = await hash(p1);
 					let {
@@ -3272,7 +4436,7 @@
 							avatar: null
 						}])
 						.select();
-					if (error) return modal("注册失败：" + error.message);
+					if (error) return modal(__('register_fail') + error.message);
 					let userId = userData[0].id;
 					let {
 						error: passError
@@ -3283,14 +4447,14 @@
 							name: u,
 							password: p1
 						}]);
-					if (passError) return modal("出错了：" + passError.message);
-					modal("注册成功！");
+					if (passError) return modal(__('error_occurred') + passError.message);
+					modal(__('register_success'));
 					show("welcomePage");
 				};
 				$("loginBtn").onclick = async () => {
 					let u = $("loginUser").value.trim();
 					let p = $("loginPass").value.trim();
-					if (!u || !p) return modal("请输入账号密码");
+					if (!u || !p) return modal(__('prompt_credentials'));
 					let {
 						data,
 						error
@@ -3299,9 +4463,9 @@
 						.select("*")
 						.eq("name", u)
 						.single();
-					if (error || !data) return modal("用户不存在");
+					if (error || !data) return modal(__('user_not_found'));
 					let passHash = await hash(p);
-					if (data.pass !== passHash) return modal("密码错误");
+					if (data.pass !== passHash) return modal(__('wrong_password'));
 					currentUser = data;
 					guestMode = false;
 					localStorage.setItem("loginUser", data.id);
@@ -3318,7 +4482,7 @@
 					loadOnlineUsers();
 					startPresence();
 					refreshNotificationBadge();
-					modal("欢迎 <b>" + data.name + "</b> 来到 <b>Jacky</b> 论坛！");
+					modal(__('login_welcome', {name: data.name}));
 				};
 				$("guestBtn").onclick = () => {
 					guestMode = true;
@@ -3340,13 +4504,13 @@
 						"select") || t.closest(".postTag") || t.closest(".shareBtnWrapper")) {
 						e.preventDefault();
 						e.stopPropagation();
-						modal("请先登录后再使用此功能");
+						modal(__('login_first'));
 						const box = $("modalText");
 						if (!$("guestLoginRedirect")) {
 							const row = document.createElement("div");
 							row.style.cssText = "margin-top:14px;text-align:center;";
 							row.innerHTML =
-								'<button id="guestLoginRedirect" style="background:var(--green);color:#fff;">去登录</button>';
+								'<button id="guestLoginRedirect" style="background:var(--green);color:#fff;">' + __('guest_login_redirect') + '</button>';
 							box.appendChild(row);
 							$("guestLoginRedirect").onclick = () => {
 								$("modal").classList.add("hidden");
@@ -3367,7 +4531,7 @@
 					txt = sanitizePostHtml(txt);
 					let finalContent = txt;
 					if ($("isSensitive").checked) {
-						const warnText = $("warnText").value.trim().replace(/\s+/g, " ") || "可能包含不适宜内容";
+						const warnText = $("warnText").value.trim().replace(/\s+/g, " ") || __('sensitive_label');
 						finalContent = `[[warn:${warnText}]]` + finalContent;
 					}
 					if (selectedPostBg) {
@@ -3383,13 +4547,13 @@
 						author: currentUser.id,
 						tag: tag
 					}]);
-					if (error) return modal("发帖失败：" + error.message);
+					if (error) return modal(__('post_fail') + error.message);
 					await notifyMentions(finalContent, postId, null);
 					$("text").value = "";
 					$("customTag").value = "";
 					selectedTags = [];
 					selectedPostBg = "";
-					$("bgBuyBtn").textContent = "背景";
+					$("bgBuyBtn").textContent = __('bg_btn');
 					$("isSensitive").checked = false;
 					$("warnText").value = "";
 					$("warnText").classList.remove("show");
@@ -3423,10 +4587,10 @@
 				}
 
 				function notifLabel(n) {
-					if (n.type === "comment") return "评论了你的帖子";
-					if (n.type === "mention") return "@ 了你";
-					if (n.type === "gift") return "送了你一个礼物！";
-					return "有新通知";
+					if (n.type === "comment") return __('notif_comment');
+					if (n.type === "mention") return __('notif_mention');
+					if (n.type === "gift") return __('notif_gift');
+					return __('notif_new');
 				}
 
 				async function refreshNotificationBadge() {
@@ -3489,7 +4653,7 @@
 						.eq("id", postId)
 						.single();
 					if (error || !post) {
-						modal("帖子不存在或已删除");
+						modal(__('post_deleted'));
 						return;
 					}
 					activePostTag = "全部";
@@ -3512,7 +4676,7 @@
 						.gt("id", postId)
 					);
 					if (countErr) {
-						modal("定位帖子失败：" + countErr.message);
+						modal(__('error_occurred') + countErr.message);
 						return;
 					}
 					const perPage = getPostsPerPage();
@@ -3521,7 +4685,7 @@
 					setTimeout(() => {
 						const target = document.querySelector(`.post[data-post-id="${postId}"]`);
 						if (!target) {
-							modal("帖子不存在或已删除");
+							modal(__('post_deleted'));
 							return;
 						}
 						target.scrollIntoView({
@@ -3547,7 +4711,7 @@
 						.single();
 					if (error || !post) {
 						container.innerHTML =
-							"<p style='text-align:center;color:var(--sub);margin-top:20px;'>帖子不存在或已删除</p>";
+							"<p style='text-align:center;color:var(--sub);margin-top:20px;'>" + __('post_deleted') + "</p>";
 						return;
 					}
 					const { data: allLikes } = await supabase
@@ -3578,14 +4742,14 @@
 						'<span class="userLink userLinkWithAvatar" data-user="' + post.author + '">' +
 						'<img class="avatar" src="' + avatar +
 						'" onerror="this.onerror=null;this.src=\'head.svg\'">' +
-						(post.users?.name || "未知") +
+						(post.users?.name || __('unknown')) +
 						'<span class="userLevel">' + getUserLevel(post.users?.coins || 0) + '</span>' +
 						'<span>' + getRoleBadge(post.users) + '</span>' +
 						'</span>' +
 						'<span class="time">' + new Date(post.time).toLocaleString() + '</span>' +
 						(guestMode ? '' : '<div class="shareBtnWrapper"><button class="shareBtn" data-share="' + post
 							.id + '">+</button><div class="sharePopover"><button data-copy="' + post.id +
-							'">分享</button></div></div>') +
+							'">' + __('share') + '</button></div></div>') +
 						'</div></div>' +
 						'<div class="postTags">' +
 						(post.tag ? '<span class="postTag" data-tag="' + post.tag + '">' + post.tag + '</span>' :
@@ -3613,11 +4777,11 @@
 							'</div>' +
 							(currentUser && (post.author === currentUser.id || (isAdmin(currentUser) && !post.users
 									?.role?.includes?.('owner'))) ? '<button data-del="' + post.id +
-								'">删除</button>' : "") +
+								'">' + __('delete') + '</button>' : "") +
 							'</div>') +
 						(guestMode ? '' : '<div class="commentRow"><input data-input="' + post.id +
-							'" data-mention-input="1" placeholder="评论...">' +
-							'<button data-comment="' + post.id + '">发送</button></div>') +
+							'" data-mention-input="1" placeholder="' + __('comment_placeholder') + '">' +
+							'<button data-comment="' + post.id + '">' + __('send') + '</button></div>') +
 						'<div class="commentList"></div>';
 					container.innerHTML = "";
 					container.appendChild(postDiv);
@@ -3626,10 +4790,10 @@
 						bodyBox.innerHTML = `
 							<div class="postWarnGate">
 								<div class="warnMsg"></div>
-								<button type="button" class="revealWarnBtn">显示内容</button>
+								<button type="button" class="revealWarnBtn">${__('show_content')}</button>
 							</div>
 						`;
-						bodyBox.querySelector(".warnMsg").textContent = meta.warnText || "可能包含不适宜的内容";
+						bodyBox.querySelector(".warnMsg").textContent = meta.warnText || __('sensitive_label');
 						bodyBox.querySelector(".revealWarnBtn").onclick = () => {
 							renderPostBody(bodyBox, post.content);
 						};
@@ -3656,7 +4820,7 @@
 								e.stopPropagation();
 								const url = location.href.split('?')[0] + '?pid=' + copyBtn.dataset.copy;
 								navigator.clipboard.writeText(url);
-								showCoinMsg('已复制链接');
+								showCoinMsg(__('link_copied'));
 								shareBtn.nextElementSibling.classList.remove("show");
 							};
 						}
@@ -3696,7 +4860,7 @@
 						})
 						.limit(30);
 					if (error) {
-						modal("通知加载失败：" + error.message);
+						modal(__('load_fail') + error.message);
 						return;
 					}
 					const rows = data || [];
@@ -3714,7 +4878,7 @@
 										<img class="avatar notifAvatar" src="${avatar}" onerror="this.onerror=null;this.src='head.svg'">
 										<div style="min-width:0;flex:1;">
 											<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-												<b>${a.name || "有人"}</b>
+												<b>${a.name || __('someone')}</b>
 												<span>${notifLabel(n)}</span>
 											</div>
 											<div class="time">${new Date(n.created_at).toLocaleString()}</div>
@@ -3723,16 +4887,16 @@
 								</div>
 							`;
 						}).join("") :
-						`<div style="color:var(--sub);padding:8px 0;">暂无通知</div>`;
+						`<div style="color:var(--sub);padding:8px 0;">${__('no_notifications')}</div>`;
 					document.querySelector(".modalBox").style.width = "420px";
 					modal(`
-						<h3>通知</h3>
+						<h3>${__('notifications')}</h3>
 						<div style="max-height:320px;overflow:auto;text-align:left;">
 							${notifHtml}
 						</div>
 						<div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
-							<button id="clearNotifBtn">删除全部</button>
-							<button id="markAllReadBtn">全部已读</button>
+							<button id="clearNotifBtn">${__('notif_delete_all')}</button>
+							<button id="markAllReadBtn">${__('notif_all_read')}</button>
 						</div>
 					`);
 					$("markAllReadBtn").onclick = async () => {
@@ -3752,7 +4916,7 @@
 							.delete()
 							.eq("target_id", currentUser.id);
 						if (error) {
-							modal("删除失败：" + error.message);
+							modal(__('delete_fail') + error.message);
 							return;
 						}
 						$("modal").classList.add("hidden");
@@ -3765,7 +4929,7 @@
 							const post = el.dataset.post;
 							if (post && isNaN(post)) {
 								const gift = SHOP_ITEMS.find(i => i.id === post);
-								modal(`你收到了一个${gift ? gift.name : "礼物"}已存入金币！`);
+								modal(__('gift_received', {name: gift ? gift.name : __('gift')}));
 							} else {
 								await openNotificationPost(Number(post));
 							}
@@ -3922,7 +5086,7 @@
 						container.innerHTML = "<p style='color:red;text-align:center;'>ERROR</p>";
 						return;
 					}
-					container.innerHTML = "<h3>欢迎新用户</h3>";
+					container.innerHTML = "<h3>" + __('welcome_new_users') + "</h3>";
 					for (let u of data) {
 						let div = document.createElement("div");
 						div.className = "newUserItem";
@@ -3938,15 +5102,15 @@
 					if (!pager) return;
 					if (guestMode) {
 						pager.innerHTML =
-							'<button class="navBtn" id="guestMoreBtn" style="min-width:120px;">查看更多 →</button>';
+							'<button class="navBtn" id="guestMoreBtn" style="min-width:120px;">' + __('view_more') + '</button>';
 						$("guestMoreBtn").onclick = () => {
-							modal("请先登录后再使用此功能");
+							modal(__('login_first'));
 							const box = $("modalText");
 							if (!$("guestLoginRedirect")) {
 								const row = document.createElement("div");
 								row.style.cssText = "margin-top:14px;text-align:center;";
 								row.innerHTML =
-									'<button id="guestLoginRedirect" style="background:var(--green);color:#fff;">去登录</button>';
+									'<button id="guestLoginRedirect" style="background:var(--green);color:#fff;">' + __('guest_login_redirect') + '</button>';
 								box.appendChild(row);
 								$("guestLoginRedirect").onclick = () => {
 									$("modal").classList.add("hidden");
@@ -4005,7 +5169,7 @@
 					const jumpInput = document.createElement("input");
 					jumpInput.type = "text";
 					jumpInput.className = "jumpInput";
-					jumpInput.placeholder = "跳转";
+					jumpInput.placeholder = __('jump_to');
 					jumpInput.inputMode = "numeric";
 					const jumpGo = document.createElement("button");
 					jumpGo.className = "jumpGo";
@@ -4038,7 +5202,7 @@
 					if (!mini) return;
 					const now = Date.now();
 					if (now - onlineUsersCacheTime < ONLINE_TTL && onlineUsersCache.length) {
-						mini.textContent = `在线 ${onlineUsersCache.length}`;
+						mini.textContent = __('online_count', {n: onlineUsersCache.length});
 						return;
 					}
 					const cutoff = new Date(Date.now() - 2 * 60 * 1000).toISOString();
@@ -4056,15 +5220,15 @@
 					if (error) return;
 					onlineUsersCache = data || [];
 					onlineUsersCacheTime = Date.now();
-					mini.textContent = `在线 ${onlineUsersCache.length}`;
+					mini.textContent = __('online_count', {n: onlineUsersCache.length});
 					mini.onclick = () => {
 						if (!onlineUsersCache.length) {
-							modal("当前没有在线用户");
+							modal(__('no_online_users'));
 							return;
 						}
 						document.querySelector(".modalBox").style.width = "320px";
 						modal(`
-							<h3>当前在线 ${onlineUsersCache.length} 人</h3>
+							<h3>${__('current_online') + onlineUsersCache.length + __('person')}</h3>
 							<div id="onlineUserList"
 								 style="text-align:left;max-height:320px;overflow:auto;padding-right:4px;">
 								${onlineUsersCache.map(u => `
@@ -4278,7 +5442,7 @@
 						container.innerHTML = "";
 						if (!posts.length) {
 							container.innerHTML =
-								"<p style='text-align:center;color:var(--sub);margin-top:20px;'>暂无帖子</p>";
+								"<p style='text-align:center;color:var(--sub);margin-top:20px;'>" + __('no_posts') + "</p>";
 							return;
 						}
 						const postIds = posts.map(p => p.id);
@@ -4321,7 +5485,7 @@
 								'<span class="userLink userLinkWithAvatar" data-user="' + p.author + '">' +
 								'<img class="avatar" src="' + avatar +
 								'" onerror="this.onerror=null;this.src=\'head.svg\'">' +
-								(p.users?.name || "未知") +
+								(p.users?.name || __('unknown')) +
 								'<span class="userLevel">' + getUserLevel(p.users?.coins || 0) + '</span>' +
 								'<span>' + getRoleBadge(p.users) + '</span>' +
 								'</span>' +
@@ -4351,17 +5515,17 @@
 									'</div>' +
 									'<div class="voteWhoRow">' +
 									'<span class="voteWhoLink" data-vote-list="like" data-post="' + p.id +
-									'">点赞者</span>' +
+									'">' + __('likers') + '</span>' +
 									'<span class="voteWhoLink" data-vote-list="dislike" data-post="' + p.id +
-									'">踩帖者</span>' +
+									'">' + __('dislikers') + '</span>' +
 									'</div>' +
 									(currentUser && (p.author === currentUser.id || (isAdmin(currentUser) && !p.users
 											?.role?.includes?.('owner'))) ? '<button data-del="' + p.id +
-										'">删除</button>' : "") +
+										'">' + __('delete') + '</button>' : "") +
 									'</div>') +
 								(guestMode ? '' : '<div class="commentRow"><input data-input="' + p.id +
-									'" data-mention-input="1" placeholder="评论...">' +
-									'<button data-comment="' + p.id + '">发送</button></div>') +
+									'" data-mention-input="1" placeholder="' + __('comment_placeholder') + '">' +
+									'<button data-comment="' + p.id + '">' + __('send') + '</button></div>') +
 								'<div class="commentList"></div>';
 							container.appendChild(postDiv);
 							postDiv.style.opacity = "0";
@@ -4374,9 +5538,9 @@
 								bodyBox.innerHTML =
 									'<div class="postWarnGate">' +
 									'<div class="warnMsg"></div>' +
-									'<button type="button" class="revealWarnBtn">显示内容</button>' +
+									'<button type="button" class="revealWarnBtn">' + __('show_content') + '</button>' +
 									'</div>';
-								bodyBox.querySelector(".warnMsg").textContent = meta.warnText || "可能包含不适宜的内容";
+								bodyBox.querySelector(".warnMsg").textContent = meta.warnText || __('sensitive_label');
 								bodyBox.querySelector(".revealWarnBtn").onclick = () => {
 									renderPostBody(bodyBox, p.content);
 								};
@@ -4435,7 +5599,7 @@
 						}
 					} catch (e) {
 						console.error(e);
-						modal("加载失败：" + e.message);
+						modal(__('load_fail') + e.message);
 					}
 				}
 				async function renderComments(postId, container, comments) {
@@ -4455,12 +5619,12 @@
 						div.innerHTML =
 							`<span class="userLink userLinkWithAvatar" data-user="${c.author}">
 								<img class="avatar" src="${avatar}" onerror="this.onerror=null;this.src='head.svg'">
-								<b>${c.users?.name || "未知"}</b>
+								<b>${c.users?.name || __('unknown')}</b>
 								<span class="userLevel">${getUserLevel(c.users?.coins || 0)}</span>
 								${getRoleBadge(c.users)}
 							</span>: <span class="commentContent"></span>
 							${currentUser && c.author === currentUser.id
-								? `<button class="commentDel" data-cdel="${c.id}">删除</button>`
+								? `<button class="commentDel" data-cdel="${c.id}">${__('delete')}</button>`
 								: ""}`;
 						div.querySelector(".commentContent").textContent = c.content || "";
 						await ensureAllUsersCache();
@@ -4492,25 +5656,25 @@
 							ascending: true
 						});
 					if (error) {
-						modal("读取失败：" + error.message);
+						modal(__('load_fail') + error.message);
 						return;
 					}
 					const rows = (data || []).filter(x => x.type === (kind === "like" ? 1 : -1));
 					document.querySelector(".modalBox").style.width = "360px";
 					modal(`
-											<h3>谁${kind === "like" ? "赞了" : "踩了"}</h3>
+											<h3>${kind === "like" ? __('who_liked') : __('who_disliked')}</h3>
 											<div style="max-height:320px;overflow:auto;text-align:left;">
 												${
 													rows.length
 														? rows.map(x => `
 															<div class="onlineUser voteUser" data-user="${x.users?.id}" style="display:flex;align-items:center;gap:8px;">
 																<img class="avatar onlineAvatar" src="${getAvatar(x.users)}" onerror="this.onerror=null;this.src='head.svg'">
-																<span>${x.users?.name || "未知"}</span>
+																<span>${x.users?.name || __('unknown')}</span>
 																<span class="userLevel">${getUserLevel(x.users?.coins || 0)}</span>
 																${getRoleBadge(x.users)}
 															</div>
 														`).join("")
-														: `<div style="color:var(--sub);padding:8px 0;">暂无</div>`
+														: `<div style="color:var(--sub);padding:8px 0;">${__('no_users')}</div>`
 												}
 											</div>
 										`);
@@ -4564,7 +5728,7 @@
 						await loadStats();
 					} catch (e) {
 						console.error(e);
-						modal("评论失败：" + e.message);
+						modal(__('comment_fail') + e.message);
 					}
 				}
 				async function likePost(id, postDiv) {
@@ -4632,7 +5796,7 @@
 						dislikeNumEl.textContent = prevDislikeCount;
 						likeBtn.classList.toggle("liked", prevLiked);
 						dislikeBtn.classList.toggle("disliked", prevDisliked);
-						modal("点赞失败：" + e.message);
+						modal(__('error_occurred') + e.message);
 					}
 				}
 				async function dislikePost(id, postDiv) {
@@ -4700,15 +5864,15 @@
 						dislikeNumEl.textContent = prevDislikeCount;
 						likeBtn.classList.toggle("liked", prevLiked);
 						dislikeBtn.classList.toggle("disliked", prevDisliked);
-						modal("踩帖失败：" + e.message);
+						modal(__('error_occurred') + e.message);
 					}
 				}
 				async function deletePost(id) {
 					modal(`
-						<strong>确认删除这条帖子吗？</strong><br>
-						<span style="font-size:14px;color:var(--sub);">此操作不可撤销</span>
+						<strong>${__('confirm_delete')}</strong><br>
+						<span style="font-size:14px;color:var(--sub);">${__('irreversible')}</span>
 						<div style="margin-top:16px;display:flex;gap:10px;justify-content:center;">
-							<button id="confirmDeleteBtn" style="background:#f66;color:#fff;">确认删除</button>
+							<button id="confirmDeleteBtn" style="background:#f66;color:#fff;">${__('confirm_delete_btn')}</button>
 						</div>
 					`);
 					$("confirmDeleteBtn").onclick = async () => {
@@ -4746,13 +5910,13 @@
 					document.querySelector(".modalBox").style.width = "420px";
 					let picked = "";
 					modal(`
-						<h3>背景</h3>
+						<h3>${__('bg_title')}</h3>
 						<div style="font-size:14px;color:var(--sub);margin-bottom:12px;">
-							花 15 金币，给这条帖子加一个彩色背景
+							${__('bg_hint')}
 						</div>
 						<div id="bgPickerGrid" class="bgPickerGrid"></div>
 						<div style="margin-top:14px;text-align:center;">
-							<button id="bgApplyBtn" disabled>确定</button>
+							<button id="bgApplyBtn" disabled>${__('confirm')}</button>
 						</div>
 					`);
 					const grid = $("bgPickerGrid");
@@ -4771,13 +5935,13 @@
 					$("bgApplyBtn").onclick = async () => {
 						if (!picked) return;
 						if ((currentUser.coins || 0) < POST_BG_COST) {
-							return modal("金币不足");
+							return modal(__('coins_insufficient'));
 						}
 						await changeCoins(currentUser.id, -POST_BG_COST);
 						selectedPostBg = picked;
-						$("bgBuyBtn").textContent = "已使用";
+						$("bgBuyBtn").textContent = __('used');
 						$("modal").classList.add("hidden");
-						showCoinMsg("已应用背景，金币 -15");
+						showCoinMsg(__('coin_msg_applied'));
 					};
 				}
 				const DEFAULT_AVATAR = "head.svg";
@@ -4876,7 +6040,7 @@
 						user.name +
 						`<span class="userLevel">${getUserLevel(user.coins)}</span>` +
 						getRoleBadge(user) +
-						(isSelf ? "&ensp;<button id='editAvatarBtn'>修改头像</button>" : "") +
+						(isSelf ? "&ensp;<button id='editAvatarBtn'>" + __('edit_avatar') + "</button>" : "") +
 						"&ensp;<button class='helpBtn' id='levelBtn'>?</button>";
 					if (isSelf) {
 						$("editAvatarBtn").onclick = () => {
@@ -4884,41 +6048,35 @@
 						};
 					}
 					$("moreInfo").innerHTML =
-						"金币：" + (user.coins || 0) +
+						__('coins_colon') + (user.coins || 0) +
 						"&ensp;<button class='helpBtn' id='coinBtn'>?</button>" +
-						"&emsp;&emsp;注册时间：" + new Date(user.time).toISOString();
+						"&emsp;&emsp;" + __('register_time') + new Date(user.time).toISOString();
 					renderLevelProgress(user.coins || 0);
 					$("levelBtn").onclick = () => {
 						document.querySelector(".modalBox").style.width = "600px";
+						const lvRules = __('lv_rules');
 						modal(`
-					<h3>等级规则</h3>
-					<p>1. 等级分为 LV0 - LV11 共 12 个等级</p>
-					<p>2. 不同等级会有不同颜色区分</p>
-					<p>3. 金币到达某数量后，自动升级</p>
-					<p>4. 获取金币并提升等级吧！</p>
+					<h3>${__('lv_rules_title')}</h3>
+					${Array.isArray(lvRules) ? lvRules.map((r, i) => `<p>${i+1}. ${r}</p>`).join('') : ''}
 						`);
 					}
 					$("coinBtn").onclick = () => {
 						document.querySelector(".modalBox").style.width = "600px";
+						const coinRules = __('coin_rules');
 						modal(`
-					<h3>金币规则</h3>
-					<p>1. 发布 +5 金币</p>
-					<p>2. 评论 +3 金币</p>
-					<p>3. 点赞 +1 金币</p>
-					<p>4. 踩 + (-1) 金币</p>
-					<p>5. 删除帖子、内容或取消点赞，减少对应数量金币</p>
-					<p>金币用途：提升等级；购买彩色帖子背景；商店中购买徽章、礼物；金币抽奖</p>
+					<h3>${__('coin_rules_title')}</h3>
+					${Array.isArray(coinRules) ? coinRules.map((r, i) => `<p>${i+1}. ${r}</p>`).join('') : ''}
 						`);
 					}
 					container.className = "profileBtnGrid";
 					container.innerHTML =
-						'<div class="pbtn" data-action="search">查看' + (isSelf ? "我的" : "TA的") + '帖子</div>' +
-						(isSelf ? '<div class="pbtn" data-action="shop">商店</div>' : '') +
-						(isSelf ? '<div class="pbtn" data-action="about">关于</div>' : '') +
-						(isSelf ? '<div class="pbtn" data-action="sponsor">赞助</div>' : '') +
-						(isSelf ? '<div class="pbtn" data-action="download">获取应用版</div>' : '') +
+						'<div class="pbtn" data-action="search">' + (isSelf ? __('my_posts') : __('their_posts')) + '</div>' +
+						(isSelf ? '<div class="pbtn" data-action="shop">' + __('shop') + '</div>' : '') +
+						(isSelf ? '<div class="pbtn" data-action="about">' + __('about') + '</div>' : '') +
+						(isSelf ? '<div class="pbtn" data-action="sponsor">' + __('sponsor') + '</div>' : '') +
+						(isSelf ? '<div class="pbtn" data-action="download">' + __('download') + '</div>' : '') +
 						(isSelf ?
-							'<div class="themeRow"><button id="sysTheme2">跟随系统</button><button id="lightTheme2">浅色</button><button id="darkTheme2">深色</button></div>' :
+							'<div class="themeRow"><button id="sysTheme2">' + __('theme_system') + '</button><button id="lightTheme2">' + __('theme_light') + '</button><button id="darkTheme2">' + __('theme_dark') + '</button></div>' :
 							'');
 					container.querySelector("[data-action='search']").onclick = () => {
 						show("main");
@@ -4932,29 +6090,25 @@
 					if (isSelf) {
 						container.querySelector("[data-action='about']").onclick = () => {
 							document.querySelector(".modalBox").style.width = "800px";
-							modal(
-								`<h2>关于</h2><div style="text-align:left;"><b>Jacky 论坛</b>是一款网页论坛，前端使用 HTML、CSS 与 JavaScript 编写，数据库使用SQL。<br><br><b>【原理】</b>用户、帖子、评论、点赞数据存储在数据库，通过 API 读取和更新内容。<br><b>【功能】</b>用户登录注册系统、发帖和评论、点赞和删除、用户列表、个人主页、主题切换。<br><b>【提醒】</b>请勿发布违法内容，请勿滥用。<br><br>如遇BUG，欢迎汇报至 <a href="mailto:jacky@zhujingqi.com">jacky@zhujingqi.com</a> 或 <a href="https://zhujingqi.com/me/contact.html">联系</a><br></div><h6><a href="#">Jacky 论坛</a> · <a href="https://zhujingqi.com">Zhujingqi</a></h6><h6>© Jacky Forum. All rights reserved.</h6>`
-								);
+							modal(__('about_text'));
 						};
 						container.querySelector("[data-action='sponsor']").onclick = () => {
-							modal(`<h2>赞助</h2><a href="https://zhujingqi.com/money.html">点击此处赞助 Jacky</a>`);
+							modal(__('sponsor_text'));
 						};
 						container.querySelector("[data-action='shop']").onclick = openShop;
 						container.querySelector("[data-action='download']").onclick = () => {
 							document.querySelector(".modalBox").style.width = "800px";
-							modal(
-								`<h3>获取应用版 Jacky 论坛</h3><h4>Windows系统</h4><details><summary>如何安装？</summary><p>1. <a href="https://github.com/zhujingqi/download/releases/download/1.0.0/Jacky.Forum.Setup.1.0.0.exe">点击<b>下载EXE安装程序</b></a><br>2. 双击安装程序，安装<b>桌面版 Jacky 论坛</b><br>3. 更加便捷地使用 <b>Jacky 论坛</b> 吧！<h6>注：国内下载可能<del>较慢</del>非常慢！</h6></p></details><h4>iOS系统</h4><details><summary>如何安装？</summary>使用Safari浏览器访问 <b>Jacky 论坛</b><br><img src="1.jpg" style="width:100px;margin-top:10px;" class="zoomable" /><img src="2.jpg" style="width:100px;margin-top:10px;" class="zoomable" /><img src="3.jpg" style="width:100px;margin-top:10px;" class="zoomable" /></details>`
-								);
+							modal(__('download_text'));
 						};
 						$("sysTheme2").onclick = () => document.body.classList.remove("dark");
 						$("lightTheme2").onclick = () => document.body.classList.remove("dark");
 						$("darkTheme2").onclick = () => document.body.classList.add("dark");
 					}
 					$("logoutBtn").style.display = (currentUser && uid === currentUser.id) ? "inline-block" : "none";
-					$("userDescription").innerText = user.description || "暂无简介";
+					$("userDescription").innerText = user.description || __('bio_placeholder');
 					if (currentUser && uid === currentUser.id) {
 						let editBtn = document.createElement("button");
-						editBtn.innerText = "编辑";
+						editBtn.innerText = __('edit');
 						let btnContainer = document.createElement("div");
 						btnContainer.style.display = "flex";
 						btnContainer.style.justifyContent = "flex-end";
@@ -4963,9 +6117,9 @@
 						editBtn.onclick = () => {
 							document.querySelector(".modalBox").style.width = "400px";
 							$("modalText").innerHTML = `
-					            <h3>编辑个人简介</h3>
+					            <h3>${__('edit_bio')}</h3>
 					            <textarea id="descTextarea" maxlength="500" style="height:120px;">${user.description || ""}</textarea>
-					            <div style="margin-top:10px;"><button id="saveDescBtn">保存</button></div>
+					            <div style="margin-top:10px;"><button id="saveDescBtn">${__('save_bio')}</button></div>
 					        `;
 							$("modal").classList.remove("hidden");
 							$("saveDescBtn").onclick = async () => {
@@ -4975,9 +6129,9 @@
 								} = await supabase.from("users").update({
 									description: newDesc
 								}).eq("id", currentUser.id);
-								if (error) return modal("保存失败：" + error.message);
+								if (error) return modal(__('save_fail') + error.message);
 								currentUser.description = newDesc;
-								$("userDescription").innerText = newDesc || "暂无简介";
+								$("userDescription").innerText = newDesc || __('bio_placeholder');
 								$("modal").classList.add("hidden");
 							};
 						};
@@ -5014,16 +6168,16 @@
 							let btnHtml;
 							if (isActive && canRemove) {
 								btnHtml =
-									`<button class="buyBtn equipped" data-remove="${item.id}">已装备</button>`;
+									`<button class="buyBtn equipped" data-remove="${item.id}">${__('equipped')}</button>`;
 							} else if (isActive) {
-								btnHtml = '<button class="buyBtn equipped">已装备</button>';
+								btnHtml = '<button class="buyBtn equipped">' + __('equipped') + '</button>';
 							} else if (owned) {
-								btnHtml = `<button class="buyBtn owned" data-equip="${item.id}">装备</button>`;
+								btnHtml = `<button class="buyBtn owned" data-equip="${item.id}">${__('equip')}</button>`;
 							} else if (coins >= item.price) {
 								btnHtml =
-									`<button class="buyBtn buy" data-buy="${item.id}">${item.price}金币</button>`;
+									`<button class="buyBtn buy" data-buy="${item.id}">${item.price}${__('coins_short')}</button>`;
 							} else {
-								btnHtml = '<button class="buyBtn owned" style="opacity:.5;">金币不足</button>';
+								btnHtml = '<button class="buyBtn owned" style="opacity:.5;">' + __('coins_insufficient') + '</button>';
 							}
 							const cfg = ROLE_CONFIG[item.id];
 							const previewHtml = cfg ?
@@ -5032,7 +6186,7 @@
 							return `
 								<div class="shopItem">
 									${previewHtml}
-									<div class="info"><div class="name">${item.name}</div><div class="desc">${item.price} 金币</div></div>
+									<div class="info"><div class="name">${item.name}</div><div class="desc">${item.price} ${__('coins_short')}</div></div>
 									${btnHtml}
 								</div>`;
 						}).join("");
@@ -5040,35 +6194,31 @@
 							const afford = coins >= item.price;
 							return `
 								<div class="shopItem">
-									<div class="info"><div class="name">${item.name}</div><div class="desc">${item.price} 金币 · 对方收到 ${item.gift} 金币</div></div>
+									<div class="info"><div class="name">${item.name}</div><div class="desc">${item.price} ${__('coins_short')} · ${__('gift_received_desc', {price: item.price, gift: item.gift})}</div></div>
 									${afford
-										? `<button class="buyBtn buy" data-buy-gift="${item.id}">${item.price}金币</button>`
-										: '<button class="buyBtn owned" style="opacity:.5;">金币不足</button>'}
+										? `<button class="buyBtn buy" data-buy-gift="${item.id}">${item.price}${__('coins_short')}</button>`
+										: `<button class="buyBtn owned" style="opacity:.5;">${__('coins_insufficient')}</button>`}
 								</div>`;
 						}).join("");
 
 						shopDiv.innerHTML = `
 							<div class="shopBox">
-								<div class="closeRow"><button id="shopCloseBtn">关闭</button></div>
-								<h2>商店</h2>
-								<div style="font-size:15px;color:var(--sub);margin-bottom:16px;">当前金币：<b style="color:var(--green);">${coins}</b></div>
+								<div class="closeRow"><button id="shopCloseBtn">${__('close')}</button></div>
+								<h2>${__('shop')}</h2>
+								<div style="font-size:15px;color:var(--sub);margin-bottom:16px;">${__('current_coins')}<b style="color:var(--green);">${coins}</b></div>
 								<div class="shopSection">
-									<h3>徽章</h3>
+									<h3>${__('badges')}</h3>
 									${itemsHtml}
 								</div>
-								<!-- <div class="shopSection">
-									<h3>礼物</h3>
-									${giftsHtml}
-								</div> -->
 								<div class="shopSection">
-									<h3>抽奖</h3>
+									<h3>${__('lottery')}</h3>
 									<div class="lotteryEntry" id="lotteryEntry">
 										<div class="lotteryEntryIcon" style="font-size:22px;">&#x25cf;</div>
 										<div class="lotteryEntryInfo">
-											<div class="lotteryEntryTitle">金币抽奖</div>
-											<div class="lotteryEntryDesc">10金币抽一次，99金币十连抽</div>
+											<div class="lotteryEntryTitle">${__('lottery_title')}</div>
+											<div class="lotteryEntryDesc">${__('lottery_desc')}</div>
 										</div>
-										<button class="lotteryEntryBtn" id="lotteryEntryBtn">开始</button>
+										<button class="lotteryEntryBtn" id="lotteryEntryBtn">${__('lottery')}</button>
 									</div>
 								</div>
 							</div>`;
@@ -5256,70 +6406,70 @@
 
 					const prizes = [{
 							id: "lose5",
-							label: "吞5",
+							label: __('lose5'),
 							color: "#e53935",
 							v: -5,
 							w: 10
 						},
 						{
 							id: "lose2",
-							label: "吞2",
+							label: __('lose2'),
 							color: "#ef9a9a",
 							v: -2,
 							w: 14
 						},
 						{
 							id: "win5",
-							label: "返5",
+							label: __('win5'),
 							color: "#81c784",
 							v: 5,
 							w: 18
 						},
 						{
 							id: "win8",
-							label: "返8",
+							label: __('win8'),
 							color: "#66bb6a",
 							v: 8,
 							w: 20
 						},
 						{
 							id: "win12",
-							label: "返12",
+							label: __('win12'),
 							color: "#4caf50",
 							v: 12,
 							w: 18
 						},
 						{
 							id: "win20",
-							label: "返20",
+							label: __('win20'),
 							color: "#388e3c",
 							v: 20,
 							w: 11
 						},
 						{
 							id: "win50",
-							label: "返50",
+							label: __('win50'),
 							color: "#1b5e20",
 							v: 50,
 							w: 6
 						},
 						{
 							id: "green_v",
-							label: "绿V",
+							label: __('green_v'),
 							color: "#d4a017",
 							v: "green_v",
 							w: 1
 						},
 						{
 							id: "purple_star",
-							label: "紫星",
+							label: __('purple_star'),
 							color: "#9c27b0",
 							v: "purple_star",
 							w: 1
 						},
 						{
 							id: "blue_diamond",
-							label: "蓝钻",
+							label: __('blue_diamond'),
 							color: "#2196f3",
 							v: "blue_diamond",
 							w: 1
@@ -5334,18 +6484,18 @@
 
 					modal.innerHTML = `
 						<div class="lotteryBox">
-							<div class="lotteryCloseRow"><button id="lotteryCloseBtn">关闭</button></div>
-							<h2>金币抽奖</h2>
+							<div class="lotteryCloseRow"><button id="lotteryCloseBtn">${__('close')}</button></div>
+							<h2>${__('lottery_title')}</h2>
 							<div class="wheelArea">
 								<div class="wheelWrapper">
 									<div class="pointer"></div>
 									<canvas id="wc" width="560" height="560"></canvas>
 								</div>
 							</div>
-							<div class="lotteryCoins">当前金币：<b>${currentUser?.coins||0}</b></div>
+							<div class="lotteryCoins">${__('current_coins')}<b>${currentUser?.coins||0}</b></div>
 							<div class="lotteryBtns">
-								<button id="s1" class="lotteryBtn" style="background:var(--green);color:#fff;">抽一次 (10金币)</button>
-								<button id="s10" class="lotteryBtn" style="background:#ff8c00;color:#fff;">十连抽 (99金币)</button>
+								<button id="s1" class="lotteryBtn" style="background:var(--green);color:#fff;">${__('lottery_spin1')}</button>
+								<button id="s10" class="lotteryBtn" style="background:#ff8c00;color:#fff;">${__('lottery_spin10')}</button>
 							</div>
 							<div id="lr" class="lotteryResult"></div>
 						</div>`;
@@ -5484,7 +6634,7 @@
 					document.getElementById("s1").onclick = async () => {
 						if (sp) return;
 						if ((currentUser?.coins || 0) < 10) {
-							showCoinMsg("金币不足！");
+							showCoinMsg(__('coins_insufficient'));
 							return;
 						}
 						await changeCoins(currentUser.id, -10);
@@ -5495,11 +6645,11 @@
 								if (typeof p.v === "number") {
 									await changeCoins(currentUser.id, p.v);
 									lr.innerHTML =
-										`<div class="singleResult">${p.label} 金币</div>`;
+										`<div class="singleResult">${__('lottery_result_single', {label: p.label})}</div>`;
 								} else {
 									await addBadge(p.v);
 									lr.innerHTML =
-										`<div class="singleResult">获得称号：${p.label}！</div>`;
+										`<div class="singleResult">${__('lottery_result_badge', {label: p.label})}</div>`;
 								}
 								updCoins();
 							} finally {
@@ -5518,7 +6668,7 @@
 						s1b.disabled = true;
 						try {
 							if ((currentUser?.coins || 0) < 99) {
-								showCoinMsg("金币不足！");
+								showCoinMsg(__('coins_insufficient'));
 								return;
 							}
 							await changeCoins(currentUser.id, -99);
@@ -5544,7 +6694,7 @@
 								}
 							});
 							lr.innerHTML =
-								'<div class="tenResult"><div class="tenTitle">十连抽结果</div><div class="tenGrid"></div></div>';
+								'<div class="tenResult"><div class="tenTitle">' + __('lottery_win_title') + '</div><div class="tenGrid"></div></div>';
 							const grid = lr.querySelector(".tenGrid");
 							for (let i = 0; i < items.length; i++) {
 								const it = items[i];
@@ -5569,7 +6719,7 @@
 							for (const b of newBadges) await addBadge(b);
 							const totalEl = document.createElement("div");
 							totalEl.className = "tenTotal";
-							totalEl.textContent = `${tc>0?'+':''}${tc} 金币`;
+							totalEl.textContent = `${tc>0?'+':''}${tc} ${__('coins_short')}`;
 							totalEl.style.opacity = "0";
 							totalEl.style.transition = "opacity .4s";
 							lr.querySelector(".tenResult").appendChild(totalEl);
@@ -5613,13 +6763,13 @@
 					const oldUrl = currentUser?.avatar || "";
 					document.querySelector(".modalBox").style.width = "420px";
 					modal(`
-						<h3>修改头像</h3>
+						<h3>${__('edit_avatar')}</h3>
 						<img id="avatarPreview" class="avatar big" src="${escapeAttr(oldUrl || DEFAULT_AVATAR)}"
 							style="display:block;margin:0 auto 12px auto;">
-						<input id="avatarUrlInput" placeholder="头像链接（http/https）" value="${escapeAttr(oldUrl)}">
+						<input id="avatarUrlInput" placeholder="${__('image_url_placeholder')}" value="${escapeAttr(oldUrl)}">
 						<div style="display:flex;gap:8px;margin-top:14px;">
-							<button id="avatarSaveBtn">保存</button>
-							<button id="avatarCancelBtn">取消</button>
+							<button id="avatarSaveBtn">${__('save')}</button>
+							<button id="avatarCancelBtn">${__('cancel')}</button>
 						</div>
 					`);
 					const input = $("avatarUrlInput");
@@ -5633,7 +6783,7 @@
 					$("avatarSaveBtn").onclick = async () => {
 						const url = input.value.trim();
 						if (url && !/^https?:\/\//i.test(url)) {
-							return modal("头像链接必须以 http:// 或 https:// 开头");
+							return modal(__('image_url_invalid'));
 						}
 						const {
 							error
@@ -5643,7 +6793,7 @@
 								avatar: url || null
 							})
 							.eq("id", currentUser.id);
-						if (error) return modal("保存失败：" + error.message);
+						if (error) return modal(__('save_fail') + error.message);
 						currentUser.avatar = url || null;
 						$("modal").classList.add("hidden");
 						loadPosts(postPage);
@@ -5659,7 +6809,7 @@
 						.eq("id", uid)
 						.single();
 					if (user?.coin_ban) {
-						showCoinMsg(`你已被禁止获得金币！`);
+						showCoinMsg(__('coin_ban_msg'));
 						return false;
 					}
 					let {
@@ -5679,7 +6829,7 @@
 						.eq("id", uid);
 					if (currentUser && currentUser.id === uid) {
 						currentUser.coins = newCoins;
-						showCoinMsg(amount > 0 ? `金币 +${amount}！` : `金币 -${Math.abs(amount)}！`);
+						showCoinMsg(amount > 0 ? __('coin_plus', {n: amount}) : __('coin_minus', {n: Math.abs(amount)}));
 					}
 				}
 
@@ -5791,7 +6941,7 @@
 						container.innerHTML = `
 							<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
 								<span style="font-weight:bold;color:${current.color};">${current.name}</span>
-								<span style="color:var(--sub);font-size:14px;">已满级！</span>
+								<span style="color:var(--sub);font-size:14px;">${__('max_level')}</span>
 							</div>
 						`;
 						return;
@@ -5807,7 +6957,7 @@
 							<span style="font-weight:bold;color:${next.color};">${next.name}</span>
 						</div>
 						<div style="color:var(--sub);font-size:13px;margin-top:4px;text-align:center;">
-							距离 <b style="color:${next.color};">${next.name}</b> 还差 <b>${next.min - coins}</b> 金币
+							${__('level_progress', {next: next.name, diff: next.min - coins})}
 						</div>
 					`;
 				}
@@ -5910,7 +7060,7 @@
 						head: true
 					});
 					if (!count) {
-						modal("暂无帖子");
+						modal(__('no_posts'));
 						return;
 					}
 					const offset = Math.floor(Math.random() * count);
@@ -6041,7 +7191,7 @@
 						<div class="loadingBox">
 							<div class="loadingLogo">
 								<img src="icon.svg" alt="">
-								<span>Jacky 论坛</span>
+								<span>${__('jacky_forum')}</span>
 							</div>
 							<div class="loadingText">Loading<span class="dot dot1">.</span><span class="dot dot2">.</span><span class="dot dot3">.</span></div>
 						</div>

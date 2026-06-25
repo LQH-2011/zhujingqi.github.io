@@ -992,6 +992,92 @@
 				user-select: none;
 			}
 
+			.roleBadge {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				height: 16px;
+				padding: 0 6px;
+				margin-left: 4px;
+				border-radius: 999px;
+				font-size: 10px;
+				font-weight: 700;
+				border: none;
+				vertical-align: middle;
+				user-select: none;
+			}
+			.roleBadge.owner {
+				background-color: #d4a017;
+				color: #fff;
+			}
+			.roleBadge.owner::before {
+				content: "V";
+				line-height: 1;
+			}
+			.roleBadge.admin {
+				background-color: #ff8a80;
+				color: #fff;
+				border-radius: 50%;
+				width: 18px;
+				height: 18px;
+				padding: 0;
+				font-size: 10px;
+			}
+			.roleBadge.admin::before {
+				content: "A";
+				line-height: 1;
+			}
+			.roleBadge.official {
+				background-color: #00aaff;
+				color: #fff;
+			}
+			.roleBadge.official::before {
+				content: "V";
+				line-height: 1;
+			}
+			.roleBadge.green_v {
+				background-color: #4caf50;
+				color: #fff;
+			}
+			.roleBadge.green_v::before {
+				content: "V";
+				line-height: 1;
+			}
+			.roleBadge.purple_star {
+				background-color: #9c27b0;
+				color: #fff;
+			}
+			.roleBadge.purple_star::before {
+				content: "★";
+				line-height: 1;
+			}
+			.roleBadge.blue_diamond {
+				background-color: #2196f3;
+				color: #fff;
+			}
+			.roleBadge.blue_diamond::before {
+				content: "◆";
+				line-height: 1;
+			}
+			body.dark .roleBadge.owner {
+				background-color: #b8941a;
+			}
+			body.dark .roleBadge.admin {
+				background-color: #d96a60;
+			}
+			body.dark .roleBadge.official {
+				background-color: #0088cc;
+			}
+			body.dark .roleBadge.green_v {
+				background-color: #3d8c40;
+			}
+			body.dark .roleBadge.purple_star {
+				background-color: #7b1fa2;
+			}
+			body.dark .roleBadge.blue_diamond {
+				background-color: #1976d2;
+			}
+
 			#load-bar {
 				position: fixed;
 				top: 0;
@@ -1468,6 +1554,24 @@
 					return `<span class="verifiedBadge" title="官方账号">V</span>`;
 				}
 
+				const ROLE_CONFIG = {
+					owner: { label: 'V', color: '#d4a017', title: '站长' },
+					official: { label: 'V', color: '#00aaff', title: '官方用户' },
+					admin: { label: 'A', color: '#ff3b30', title: '联席管理员' },
+					green_v: { label: 'V', color: '#4caf50', title: '绿V徽章' },
+					purple_star: { label: '★', color: '#9c27b0', title: '紫星徽章' },
+					blue_diamond: { label: '◆', color: '#2196f3', title: '蓝钻徽章' },
+				};
+
+				function getRoleBadge(user) {
+					if (!user?.role || !Array.isArray(user.role)) return "";
+					for (const r of user.role) {
+						const cfg = ROLE_CONFIG[r];
+						if (cfg) return `<span class="roleBadge ${r}" title="${cfg.title}"></span>`;
+					}
+					return "";
+				}
+
 				function isMobile() {
 					return window.innerWidth <= 860;
 				}
@@ -1877,7 +1981,7 @@
 						div.innerHTML = `
 							<div style="min-width:0;">
 								<div class="itemTitle">
-									${escapeHtml(u.name)} ${getUserLevelHTML(u.coins || 0)} ${getVerifiedBadgeHTML(u.id)}
+									${escapeHtml(u.name)} ${getUserLevelHTML(u.coins || 0)} ${getVerifiedBadgeHTML(u.id)} ${getRoleBadge(u)}
 									${unread > 0 ? `<span class="unreadDot" id="unread-${u.id}">${unread > 99 ? "99+" : unread}</span>` : ""}
 								</div>
 								<div class="itemSub">
@@ -2109,7 +2213,7 @@
 					$("sendMsgBtn").disabled = false;
 					const other = getUserById(currentChatUserId);
 					$("chatTitle").innerHTML =
-						`${escapeHtml(other?.name || "未知用户")} ${getVerifiedBadgeHTML(other.id)}`;
+						`${escapeHtml(other?.name || "未知用户")} ${getVerifiedBadgeHTML(other.id)} ${getRoleBadge(other)}`;
 					const msgs = await loadMessages(currentChatUserId);
 					body.innerHTML = "";
 					if (!msgs.length) {
@@ -2218,7 +2322,7 @@
 						div.className = "item";
 						div.innerHTML = `
 							<div>
-								<div class="itemTitle">${escapeHtml(u.name)} ${getUserLevelHTML(u.coins || 0)} ${getVerifiedBadgeHTML(u.id)}</div>
+								<div class="itemTitle">${escapeHtml(u.name)} ${getUserLevelHTML(u.coins || 0)} ${getVerifiedBadgeHTML(u.id)} ${getRoleBadge(u)}</div>
 								<div class="itemSub">金币：${u.coins || 0} · ${escapeHtml(u.time || "")}</div>
 							</div>
 							<div style="font-size:12px; opacity:.8;">详情</div>
@@ -2252,7 +2356,7 @@
 						const item = document.createElement("div");
 						item.className = "dropItem";
 						item.innerHTML =
-							`<span>${escapeHtml(u.name)}</span><span class="tiny">${getUserLevelHTML(u.coins || 0)}</span>`;
+							`<span>${escapeHtml(u.name)} ${getRoleBadge(u)}</span><span class="tiny">${getUserLevelHTML(u.coins || 0)}</span>`;
 						item.onclick = () => {
 							selectedAddUser = u;
 							$("contactSearch").value = u.name;
@@ -2398,7 +2502,7 @@
 
 				function renderProfilePage() {
 					$("profileName").innerHTML =
-						`${escapeHtml(currentUser.name)} ${getUserLevelHTML(currentUser.coins || 0)} ${getVerifiedBadgeHTML(currentUser.id)}`;
+						`${escapeHtml(currentUser.name)} ${getUserLevelHTML(currentUser.coins || 0)} ${getVerifiedBadgeHTML(currentUser.id)} ${getRoleBadge(currentUser)}`;
 					$("profileCoins").textContent = currentUser.coins || 0;
 					$("profileTime").textContent = currentUser.time ?
 						(parseDbTime(currentUser.time)?.toLocaleString("zh-CN") || "") :
@@ -2578,10 +2682,11 @@
 					if (!u) return;
 					drawerUserId = Number(userId);
 					$("drawerName").innerHTML =
-						`${escapeHtml(u.name)} ${getUserLevelHTML(u.coins || 0)} ${getVerifiedBadgeHTML(u.id)}`;
+						`${escapeHtml(u.name)} ${getUserLevelHTML(u.coins || 0)} ${getVerifiedBadgeHTML(u.id)} ${getRoleBadge(u)}`;
 					$("drawerInfo").innerHTML = `
 <b>名字：</b>${escapeHtml(u.name)}
 <b>等级：</b>${getUserLevelHTML(u.coins || 0)}
+<b>徽章：</b>${getRoleBadge(u) || "无"}
 <b>注册时间：</b>${escapeHtml(u.time || "")}
 <b>简介：</b><br>${escapeHtml(u.description || "暂无简介")}
 					`;
